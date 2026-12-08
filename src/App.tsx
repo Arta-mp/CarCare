@@ -150,7 +150,7 @@ export default function App() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-xl">
-      <main key={route.join('/')} className="animate-fade">{screen}</main>
+      <main key={route.join('/')} className="animate-page">{screen}</main>
       <TabBar active={tab} />
       <SheetHost data={data} />
       <CarSwitcher open={switcher} onClose={() => setSwitcher(false)} />
@@ -168,16 +168,16 @@ function TabBar({ active }: { active: string }) {
     { id: 'more', label: 'بیشتر', icon: Menu },
   ]
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/85 backdrop-blur-xl">
+    <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[var(--tab-h)] max-w-xl items-center justify-around px-2">
         {tabs.map((t) =>
           t.id === '+' ? (
-            <button key="+" aria-label="ثبت جدید" onClick={() => openSheet({ type: 'actions' })} className="-mt-6 grid size-14 place-items-center rounded-2xl bg-accent text-accent-fg shadow-lg shadow-accent/40 transition active:scale-95">
-              <Plus className="size-7" strokeWidth={2.5} />
+            <button key="+" aria-label="ثبت جدید" onClick={() => openSheet({ type: 'actions' })} className="press grid h-10 w-14 place-items-center rounded-xl bg-accent text-accent-fg active:scale-95">
+              <Plus className="size-6" strokeWidth={2} />
             </button>
           ) : (
-            <button key={t.id} onClick={() => navigate(t.id)} className={cx('flex min-w-16 flex-col items-center gap-0.5 py-1 text-[11px] font-semibold transition', active === t.id ? 'text-accent' : 'text-muted')}>
-              <t.icon className="size-6" strokeWidth={active === t.id ? 2.4 : 1.8} />
+            <button key={t.id} onClick={() => navigate(t.id)} aria-current={active === t.id ? 'page' : undefined} className={cx('press flex min-w-16 flex-col items-center gap-1 py-1 text-[11px] font-medium leading-4 transition-colors duration-150', active === t.id ? 'text-fg' : 'text-muted')}>
+              <t.icon className="size-[22px]" strokeWidth={active === t.id ? 2 : 1.5} />
               {t.label}
             </button>
           ),
@@ -193,11 +193,11 @@ function Splash() {
 
 function Onboarding() {
   return (
-    <div className="pt-safe mx-auto min-h-dvh max-w-xl px-5 pb-10">
+    <div className="pt-safe stagger mx-auto min-h-dvh max-w-xl px-5 pb-10">
       <div className="pb-6 pt-8 text-center">
-        <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="mx-auto size-20 rounded-[22px] shadow-xl" />
-        <h1 className="mt-4 text-3xl font-black">کارکر</h1>
-        <p className="mt-2 leading-7 text-muted">دفترچه‌ی سرویس هوشمند ماشینت. تعویض‌ها را ثبت کن، کارکر یادش می‌ماند و سر موقع یادآوری می‌کند.</p>
+        <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="mx-auto size-16 rounded-[18px]" />
+        <h1 className="mt-4 text-3xl font-semibold">کارکر</h1>
+        <p className="mx-auto mt-2 max-w-sm leading-7 text-fg-2">دفترچه‌ی سرویس ماشینت. تعویض‌ها را ثبت کن؛ کارکر از روی کیلومتر و تاریخ می‌گوید نوبت کدام قطعه است.</p>
       </div>
       <CarForm onDone={() => navigate('', true)} />
       <ToastHost />

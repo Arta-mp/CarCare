@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bell, BookOpen, CalendarDays, CalendarPlus, ClipboardList, Plane, Store, TrendingUp, CarFront, ChartColumn, Code2, FileBadge, FileDown, Fuel, DatabaseBackup, Download, FileText, History, Moon, Upload, Wrench } from 'lucide-react'
+import { Bell, BookOpen, CalendarDays, CalendarPlus, ClipboardList, Plane, Store, TrendingUp, CarFront, ChartColumn, Code2, FileBadge, FileDown, Fuel, DatabaseBackup, Download, FileText, History, Moon, Upload, Wrench, Gauge, Droplets, Siren } from 'lucide-react'
 import type { ActiveCar } from '../lib/store'
 import { allReminders, useSettings } from '../lib/store'
 import { exportAll, importAll, updateSettings } from '../lib/db'
@@ -117,10 +117,10 @@ export function SpecsScreen({ data }: { data: ActiveCar }) {
       <PageHeader back title="مشخصات فنی" subtitle={data.model.name} />
       <div className="px-4">
         <Card className="divide-y divide-line overflow-hidden">
-          <div className="px-4 py-3"><p className="text-xs text-muted">موتور</p><p className="font-semibold">{data.model.engine}</p></div>
-          <div className="px-4 py-3"><p className="text-xs text-muted">گیربکس</p><p className="font-semibold">{data.car.transmission === 'auto' ? 'اتوماتیک' : 'دستی'}</p></div>
+          <div className="px-4 py-3"><p className="text-xs text-muted">موتور</p><p className="font-medium">{data.model.engine}</p></div>
+          <div className="px-4 py-3"><p className="text-xs text-muted">گیربکس</p><p className="font-medium">{data.car.transmission === 'auto' ? 'اتوماتیک' : 'دستی'}</p></div>
           {data.model.specs.map((s) => (
-            <div key={s.label} className="px-4 py-3"><p className="text-xs text-muted">{s.label}</p><p className="font-semibold">{s.value}</p></div>
+            <div key={s.label} className="px-4 py-3"><p className="text-xs text-muted">{s.label}</p><p className="font-medium">{s.value}</p></div>
           ))}
         </Card>
         <p className="mt-3 px-1 text-xs leading-5 text-muted">مقادیر تقریبی هستند؛ همیشه با گیج یا دفترچه‌ی خودرو مطابقت بده.</p>
@@ -157,7 +157,7 @@ export function NotificationsScreen() {
         toast('اعلان‌ها خاموش شد')
       } else {
         await enablePush(server)
-        toast('اعلان‌ها فعال شد ✓')
+        toast('اعلان‌ها فعال شد')
       }
     } catch (e) {
       toast((e as Error).message)
@@ -173,7 +173,7 @@ export function NotificationsScreen() {
       <PageHeader back title="اعلان‌ها و یادآورها" />
       <div className="px-4">
         <Card className="p-4">
-          <p className="flex items-center gap-2 font-bold"><CalendarPlus className="size-5 text-accent" />یادآور در تقویم آیفون</p>
+          <p className="flex items-center gap-2 font-semibold"><CalendarPlus className="size-5 text-accent" />یادآور در تقویم آیفون</p>
           <p className="mt-1 text-sm leading-6 text-muted">
             مطمئن‌ترین روش بدون اینترنت و بدون سرور: یک فایل تقویم با همه‌ی یادآورهای یک سال آینده ساخته می‌شود. آن را باز کن و «Add All» را بزن. هر وقت کیلومتر یا تعویض جدید ثبت کردی، دوباره خروجی بگیر تا تاریخ‌ها به‌روز شوند.
           </p>
@@ -181,12 +181,12 @@ export function NotificationsScreen() {
         </Card>
 
         <Card className="mt-3 p-4">
-          <p className="flex items-center gap-2 font-bold"><Bell className="size-5 text-accent" />اعلان پوش (اختیاری)</p>
+          <p className="flex items-center gap-2 font-semibold"><Bell className="size-5 text-accent" />اعلان پوش (اختیاری)</p>
           <p className="mt-1 text-sm leading-6 text-muted">
             آیفون فقط وقتی اعلان وب می‌دهد که یک سرور آن را بفرستد. اگر سرور رایگان Cloudflare را طبق راهنمای README راه انداختی، آدرسش را اینجا وارد کن. فقط متن و زمان یادآورها به سرور می‌رود.
           </p>
           {!pushSupported() || (isIOS() && !standalone) ? (
-            <p className="mt-3 rounded-xl bg-warn/15 p-3 text-sm font-semibold text-warn">ابتدا برنامه را با Add to Home Screen نصب کن و از آیکن آن باز کن (iOS ۱۶.۴ به بالا).</p>
+            <p className="mt-3 rounded-xl bg-warn/15 p-3 text-sm font-medium text-warn">ابتدا برنامه را با Add to Home Screen نصب کن و از آیکن آن باز کن (iOS ۱۶.۴ به بالا).</p>
           ) : (
             <>
               {!settings.pushServer && (
@@ -198,7 +198,7 @@ export function NotificationsScreen() {
                 {settings.pushServer ? 'خاموش کردن اعلان‌ها' : 'فعال‌سازی اعلان‌ها'}
               </Button>
               {settings.pushServer && (
-                <Button variant="secondary" className="mt-2 w-full" disabled={busy} onClick={async () => toast((await syncPush()) ? 'همگام شد ✓' : 'همگام‌سازی ناموفق بود')}>
+                <Button variant="secondary" className="mt-2 w-full" disabled={busy} onClick={async () => toast((await syncPush()) ? 'همگام شد' : 'همگام‌سازی ناموفق بود')}>
                   همگام‌سازی دستی {settings.lastPushSync ? `(آخرین: ${fmtRelDays(settings.lastPushSync)})` : ''}
                 </Button>
               )}
@@ -226,7 +226,7 @@ export function NotificationsScreen() {
               <NumberInput value={settings.checksPerMonthSummer} onChange={(v) => v && v <= 8 && updateSettings({ checksPerMonthSummer: v })} />
             </Field>
           </div>
-          <p className="mb-2 text-sm font-semibold text-muted">ماه‌های تابستان</p>
+          <p className="mb-2 text-sm font-medium text-muted">ماه‌های تابستان</p>
           <div className="flex flex-wrap gap-2">
             {JALALI_MONTHS.map((m, i) => {
               const on = settings.summerMonths.includes(i + 1)
@@ -250,7 +250,7 @@ export function NotificationsScreen() {
             <div key={r.id} className="flex gap-3 px-4 py-3">
               <span className="text-xl">{kindIcon[r.kind]}</span>
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{r.title}</span>
+                <span className="block font-medium">{r.title}</span>
                 <span className="block text-xs text-muted">{fmtDate(r.at, true)} • {fmtRelDays(r.at)}</span>
               </span>
             </div>
@@ -275,7 +275,7 @@ export function BackupScreen() {
     const r = await saveFile(`carcare-backup-${jy}-${jm}-${jd}.json`, json, 'application/json')
     if (r === 'cancelled') return
     await updateSettings({ lastBackupAt: Date.now() })
-    toast('پشتیبان آماده شد ✓')
+    toast('پشتیبان آماده شد')
   }
 
   async function restore() {
@@ -284,7 +284,7 @@ export function BackupScreen() {
     if (!confirm('همه‌ی اطلاعات فعلی با فایل پشتیبان جایگزین می‌شود. ادامه؟')) return
     try {
       await importAll(text)
-      toast('بازیابی شد ✓')
+      toast('بازیابی شد')
       navigate('', true)
     } catch (e) {
       toast((e as Error).message)
@@ -300,7 +300,7 @@ export function BackupScreen() {
             همه‌ی اطلاعات فقط داخل همین برنامه روی آیفونت ذخیره می‌شود. اگر برنامه را از صفحه‌ی اصلی پاک کنی یا Safari داده‌ها را حذف کند، اطلاعات از بین می‌رود؛ پس هر چند وقت یک بار پشتیبان بگیر.
           </p>
           <p className="mt-2 text-sm text-muted">در منوی Share گزینه‌ی <b>Save to Files</b> را بزن و یک پوشه (مثلاً iCloud Drive) انتخاب کن.</p>
-          <p className="mt-3 text-sm font-semibold">{settings.lastBackupAt ? `آخرین پشتیبان: ${fmtDate(settings.lastBackupAt)} (${fmtRelDays(settings.lastBackupAt)})` : 'هنوز پشتیبانی گرفته نشده'}</p>
+          <p className="mt-3 text-sm font-medium">{settings.lastBackupAt ? `آخرین پشتیبان: ${fmtDate(settings.lastBackupAt)} (${fmtRelDays(settings.lastBackupAt)})` : 'هنوز پشتیبانی گرفته نشده'}</p>
         </Card>
         <Button className="w-full" disabled={!json} onClick={backup}><Download className="size-5" />{json ? `ساخت فایل پشتیبان (${toFa((json.length / 1024 / 1024).toFixed(1))} مگابایت)` : 'در حال آماده‌سازی…'}</Button>
         <Button variant="secondary" className="w-full" onClick={restore}><Upload className="size-5" />بازیابی از فایل</Button>
@@ -324,7 +324,7 @@ export function HistoryScreen({ data }: { data: ActiveCar }) {
     .filter((i) => kind === 'all' || i.kind === kind)
     .sort((a, b) => b.date - a.date)
 
-  const meta = { service: { c: '#17b26a', icon: <Wrench className="size-4" /> }, odo: { c: '#2f6bff', icon: <span className="text-[10px] font-black">KM</span> }, check: { c: '#06b6d4', icon: <span>💧</span> }, symptom: { c: '#e5484d', icon: <span>!</span> } }
+  const meta = { service: { icon: <Wrench className="size-3.5" strokeWidth={1.75} /> }, odo: { icon: <Gauge className="size-3.5" strokeWidth={1.75} /> }, check: { icon: <Droplets className="size-3.5" strokeWidth={1.75} /> }, symptom: { icon: <Siren className="size-3.5" strokeWidth={1.75} /> } }
 
   return (
     <div className="pb-tabbar">
@@ -339,10 +339,10 @@ export function HistoryScreen({ data }: { data: ActiveCar }) {
         <ol className="relative ms-3 border-s-2 border-line">
           {items.map((i, idx) => (
             <li key={idx} className="mb-3 ms-5">
-              <span className="absolute -start-[13px] grid size-6 place-items-center rounded-full text-white ring-4 ring-bg" style={{ background: meta[i.kind].c }}>{meta[i.kind].icon}</span>
-              <button disabled={!i.go} onClick={() => i.go && navigate(i.go)} className="w-full rounded-2xl bg-surface p-3 text-start ring-1 ring-line">
+              <span className="absolute -start-[13px] grid size-6 place-items-center rounded-full bg-surface-2 text-fg-2 ring-4 ring-bg">{meta[i.kind].icon}</span>
+              <button disabled={!i.go} onClick={() => i.go && navigate(i.go)} className="press w-full rounded-2xl bg-surface p-3 text-start ring-1 ring-line enabled:active:bg-surface-2 disabled:active:scale-100">
                 <p className="text-xs text-muted">{fmtDateShort(i.date)}</p>
-                <p className="font-semibold">{i.title}</p>
+                <p className="font-medium">{i.title}</p>
                 {i.sub && <p className="truncate text-xs text-muted">{i.sub}</p>}
               </button>
             </li>
@@ -397,20 +397,20 @@ export function CostsScreen({ data }: { data: ActiveCar }) {
         ) : (
           <>
             <div className="grid grid-cols-2 gap-2">
-              <Card className="p-4"><p className="text-xs text-muted">امسال ({toFa(now.jy)})</p><p className="mt-1 font-black">{fmtToman(thisYear)}</p></Card>
-              <Card className="p-4"><p className="text-xs text-muted">کل</p><p className="mt-1 font-black">{fmtToman(total)}</p></Card>
-              {perKm > 0 && <Card className="col-span-2 p-4"><p className="text-xs text-muted">هزینه‌ی نگهداری به ازای هر کیلومتر</p><p className="mt-1 font-black">{fmtNum(perKm)} تومان</p></Card>}
+              <Card className="p-4"><p className="text-xs text-muted">امسال ({toFa(now.jy)})</p><p className="mt-1 font-semibold">{fmtToman(thisYear)}</p></Card>
+              <Card className="p-4"><p className="text-xs text-muted">کل</p><p className="mt-1 font-semibold">{fmtToman(total)}</p></Card>
+              {perKm > 0 && <Card className="col-span-2 p-4"><p className="text-xs text-muted">هزینه‌ی نگهداری به ازای هر کیلومتر</p><p className="mt-1 font-semibold">{fmtNum(perKm)} تومان</p></Card>}
             </div>
             <SectionTitle>۱۲ ماه اخیر</SectionTitle>
             <Card className="p-4">
               <div className="flex h-36 items-end gap-1.5">
                 {months.map((m, i) => (
                   <div key={i} className="flex h-full flex-1 flex-col justify-end" title={fmtToman(m.value)}>
-                    <div className={cx('w-full rounded-t-md', m.value ? 'bg-accent' : 'bg-surface-2')} style={{ height: `${Math.max(3, (m.value / maxM) * 100)}%` }} />
+                    <div className={cx('w-full rounded-t-[4px] origin-bottom', i === months.length - 1 ? 'bg-accent' : m.value ? 'bg-fg/25' : 'bg-surface-2')} style={{ height: `${Math.max(3, (m.value / maxM) * 100)}%` }} />
                   </div>
                 ))}
               </div>
-              <div className="mt-1 flex gap-1.5 text-center text-[9px] text-muted">
+              <div className="mt-1 flex gap-1.5 text-center text-[11px] text-muted">
                 {months.map((m, i) => <span key={i} className="flex-1 truncate">{m.label}</span>)}
               </div>
             </Card>
@@ -418,8 +418,8 @@ export function CostsScreen({ data }: { data: ActiveCar }) {
             <Card className="space-y-3 p-4">
               {cats.map(([c, v]) => (
                 <div key={c}>
-                  <div className="mb-1 flex justify-between text-sm"><span className="font-semibold">{CATEGORIES[c].name}</span><span className="text-muted">{fmtToman(v)}</span></div>
-                  <div className="h-2 overflow-hidden rounded-full bg-surface-2"><div className="h-full rounded-full" style={{ width: `${(v / maxCat) * 100}%`, background: CATEGORIES[c].color }} /></div>
+                  <div className="mb-1 flex justify-between text-sm"><span className="font-medium">{CATEGORIES[c].name}</span><span className="tnum text-muted">{fmtToman(v)}</span></div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-surface-2"><div className="h-full rounded-full bg-fg/40" style={{ width: `${(v / maxCat) * 100}%` }} /></div>
                 </div>
               ))}
             </Card>

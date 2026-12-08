@@ -11,24 +11,42 @@ export type SheetState =
   | { type: 'actions' }
   | null
 
-let state: SheetState = null
-const listeners = new Set<() => void>()
+/** How long the sheet takes to slide away before it unmounts */
+export const SHEET_EXIT_MS = 260
 
-export function openSheet(s: SheetState) {
-  state = s
-  listeners.forEach((l) => l())
+let state: SheetState = null
+let leaving = false
+let timer: ReturnType<typeof setTimeout> | undefined
+const listeners = new Set<() => void>()
+const emit = () => listeners.forEach((l) => l())
+const subscribe = (cb: () => void) => {
+  listeners.add(cb)
+  return () => {
+    listeners.delete(cb)
+  }
 }
 
+export function openSheet(s: SheetState) {
+  clearTimeout(timer)
+  leaving = false
+  state = s
+  emit()
+}
+
+/** Plays the exit animation, then unmounts the sheet */
 export function closeSheet() {
-  openSheet(null)
+  if (!state || leaving) return
+  const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduced) return openSheet(null)
+  leaving = true
+  emit()
+  timer = setTimeout(() => openSheet(null), SHEET_EXIT_MS)
 }
 
 export function useSheet(): SheetState {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb)
-      return () => listeners.delete(cb)
-    },
-    () => state,
-  )
+  return useSyncExternalStore(subscribe, () => state)
+}
+
+export function useSheetLeaving(): boolean {
+  return useSyncExternalStore(subscribe, () => leaving)
 }

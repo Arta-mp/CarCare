@@ -42,7 +42,7 @@ export function ForecastScreen({ data }: { data: ActiveCar }) {
         <Segmented value={months} onChange={setMonths} options={[{ value: 3, label: '۳ ماه' }, { value: 6, label: '۶ ماه' }, { value: 12, label: '۱۲ ماه' }]} />
         <Card className="mt-3 p-5">
           <p className="text-sm text-muted">خرج تقریبی {toFa(months)} ماه آینده</p>
-          <p className="mt-1 text-3xl font-black">{fmtToman(f.total)}</p>
+          <p className="mt-1 text-3xl font-semibold">{fmtToman(f.total)}</p>
           <p className="mt-1 text-sm text-muted">قطعات و سرویس: {fmtToman(partsTotal)}{f.total > partsTotal ? ` • سوخت و مدارک: ${fmtToman(f.total - partsTotal)}` : ''}</p>
           {biggest && <p className="mt-2 text-sm">بزرگ‌ترین خرج: <b>{biggest.name}</b> حدود {fmtDate(biggest.date)}</p>}
           <label className="mt-3 flex items-center gap-2 text-sm">
@@ -58,15 +58,15 @@ export function ForecastScreen({ data }: { data: ActiveCar }) {
           <div className="flex h-36 items-end gap-1.5">
             {buckets.map((b, i) => (
               <div key={i} className="flex h-full flex-1 flex-col justify-end" title={fmtToman(b.parts + b.other)}>
-                <div className="w-full rounded-t-md bg-amber-400" style={{ height: `${(b.other / max) * 100}%` }} />
-                <div className={cx('w-full bg-accent', !b.other && 'rounded-t-md')} style={{ height: `${Math.max(2, (b.parts / max) * 100)}%` }} />
+                <div className="w-full rounded-t-[4px] bg-fg/25" style={{ height: `${(b.other / max) * 100}%` }} />
+                <div className={cx('w-full bg-accent', !b.other && 'rounded-t-[4px]')} style={{ height: `${Math.max(2, (b.parts / max) * 100)}%` }} />
               </div>
             ))}
           </div>
-          <div className="mt-1 flex gap-1.5 text-center text-[9px] text-muted">{buckets.map((b, i) => <span key={i} className="flex-1 truncate">{b.label}</span>)}</div>
+          <div className="mt-1 flex gap-1.5 text-center text-[11px] text-muted">{buckets.map((b, i) => <span key={i} className="flex-1 truncate">{b.label}</span>)}</div>
           <div className="mt-3 flex gap-4 text-xs text-muted">
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-accent" />قطعات</span>
-            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-amber-400" />سوخت و مدارک</span>
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-fg/25" />سوخت و مدارک</span>
           </div>
         </Card>
 
@@ -85,10 +85,10 @@ export function ForecastScreen({ data }: { data: ActiveCar }) {
             {f.items.filter((i) => i.kind !== 'fuel').map((i) => (
               <button key={i.key} disabled={!i.partId} onClick={() => i.partId && navigate(`part/${i.partId}`)} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start active:bg-surface-2">
                 <span className="min-w-0">
-                  <span className="block truncate font-semibold">{i.name}</span>
+                  <span className="block truncate font-medium">{i.name}</span>
                   <span className="block text-xs text-muted">حدود {fmtDate(i.date)}</span>
                 </span>
-                <span className="shrink-0 text-sm font-bold">{fmtToman(i.cost)}</span>
+                <span className="shrink-0 text-sm font-semibold">{fmtToman(i.cost)}</span>
               </button>
             ))}
           </Card>
@@ -148,12 +148,12 @@ export function VisitScreen({ data }: { data: ActiveCar }) {
       if (navigator.share) await navigator.share({ text })
       else {
         await navigator.clipboard.writeText(text)
-        toast('کپی شد ✓')
+        toast('کپی شد')
       }
     } catch (e) {
       if ((e as DOMException).name !== 'AbortError') {
         await navigator.clipboard?.writeText(text).catch(() => {})
-        toast('کپی شد ✓')
+        toast('کپی شد')
       }
     }
   }
@@ -162,9 +162,9 @@ export function VisitScreen({ data }: { data: ActiveCar }) {
     const on = parts.includes(s.part.id)
     return (
       <button onClick={() => setParts((p) => (on ? p.filter((x) => x !== s.part.id) : [...p, s.part.id]))} className="flex w-full items-center gap-3 px-4 py-3 text-start active:bg-surface-2">
-        <span className={cx('grid size-6 shrink-0 place-items-center rounded-md ring-2', on ? 'bg-accent text-white ring-accent' : 'ring-line')}>{on && <Check className="size-4" strokeWidth={3} />}</span>
+        <span className={cx('grid size-6 shrink-0 place-items-center rounded-md ring-2 transition-colors duration-150', on ? 'bg-accent text-accent-fg ring-accent' : 'ring-line')}>{on && <Check className="animate-check size-4" strokeWidth={3} />}</span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{s.part.name}</span>
+          <span className="block truncate font-medium">{s.part.name}</span>
           <span className="block truncate text-xs text-muted">{specFor(data, s.part.id) ?? (s.state === 'overdue' ? 'موعدش گذشته' : s.state === 'soon' ? 'نزدیک موعد' : '')}</span>
         </span>
       </button>
@@ -179,7 +179,7 @@ export function VisitScreen({ data }: { data: ActiveCar }) {
         <Card className="divide-y divide-line overflow-hidden">
           {due.map((s) => <PartRow key={s.part.id} s={s} />)}
           {!due.length && <p className="p-4 text-sm text-muted">چیزی نزدیک موعد نیست.</p>}
-          <button onClick={() => setShowAll((v) => !v)} className="w-full px-4 py-3 text-sm font-semibold text-accent">{showAll ? 'بستن' : 'افزودن قطعات دیگر'}</button>
+          <button onClick={() => setShowAll((v) => !v)} className="w-full px-4 py-3 text-sm font-medium text-accent">{showAll ? 'بستن' : 'افزودن قطعات دیگر'}</button>
           {showAll && others.map((s) => <PartRow key={s.part.id} s={s} />)}
         </Card>
 
@@ -191,8 +191,8 @@ export function VisitScreen({ data }: { data: ActiveCar }) {
                 const on = symptoms.includes(s.id!)
                 return (
                   <button key={s.id} onClick={() => setSymptoms((x) => (on ? x.filter((i) => i !== s.id) : [...x, s.id!]))} className="flex w-full items-center gap-3 px-4 py-3 text-start active:bg-surface-2">
-                    <span className={cx('grid size-6 shrink-0 place-items-center rounded-md ring-2', on ? 'bg-danger text-white ring-danger' : 'ring-line')}>{on && <Check className="size-4" strokeWidth={3} />}</span>
-                    <span className="min-w-0 flex-1 truncate font-semibold">{s.title}</span>
+                    <span className={cx('grid size-6 shrink-0 place-items-center rounded-md ring-2 transition-colors duration-150', on ? 'bg-danger text-white ring-danger' : 'ring-line')}>{on && <Check className="animate-check size-4" strokeWidth={3} />}</span>
+                    <span className="min-w-0 flex-1 truncate font-medium">{s.title}</span>
                   </button>
                 )
               })}
@@ -208,7 +208,7 @@ export function VisitScreen({ data }: { data: ActiveCar }) {
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Button onClick={share}><Send className="size-5" />ارسال</Button>
-          <Button variant="secondary" onClick={async () => { await navigator.clipboard?.writeText(text); toast('کپی شد ✓') }}><Copy className="size-5" />کپی</Button>
+          <Button variant="secondary" onClick={async () => { await navigator.clipboard?.writeText(text); toast('کپی شد') }}><Copy className="size-5" />کپی</Button>
         </div>
         <Button variant="secondary" className="mt-2 w-full" disabled={!parts.length} onClick={() => openSheet({ type: 'service', partIds: parts })}>
           <Wrench className="size-5" />از تعمیرگاه برگشتم — ثبت همین موارد
@@ -265,20 +265,20 @@ export function TripScreen({ data }: { data: ActiveCar }) {
       <div className="px-4">
         <Card className="flex items-center gap-3 p-4">
           <Plane className="size-6 shrink-0 text-accent" />
-          <span className="flex-1 text-sm font-semibold">مسافت تقریبی رفت و برگشت</span>
+          <span className="flex-1 text-sm font-medium">مسافت تقریبی رفت و برگشت</span>
           <span className="w-32"><NumberInput value={distance} onChange={setDistance} suffix="km" /></span>
         </Card>
 
         {warnings.length > 0 ? (
           <Card className="mt-3 border-0 bg-danger/10 p-4 ring-danger/20">
-            <p className="mb-2 flex items-center gap-2 font-bold text-danger"><AlertTriangle className="size-5" />قبل از سفر رسیدگی کن</p>
+            <p className="mb-2 flex items-center gap-2 font-semibold text-danger"><AlertTriangle className="size-5" />قبل از سفر رسیدگی کن</p>
             <ul className="list-disc space-y-1 ps-5 text-sm leading-6">{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
           </Card>
         ) : (
-          <Card className="mt-3 border-0 bg-ok/10 p-4 text-sm font-semibold text-ok ring-ok/20">طبق سوابق، ماشین برای این سفر مشکلی ندارد ✓</Card>
+          <Card className="mt-3 border-0 bg-ok/10 p-4 text-sm font-medium text-ok ring-ok/20">طبق سوابق، ماشین برای این سفر مشکلی ندارد</Card>
         )}
 
-        <p className="mt-4 px-1 text-sm font-bold text-muted">{toFa(done.length)} از {toFa(total)} مورد</p>
+        <p className="mt-4 px-1 text-sm font-semibold text-muted">{toFa(done.length)} از {toFa(total)} مورد</p>
         {TRIP_ITEMS.map((g) => (
           <div key={g.group}>
             <SectionTitle>{g.group}</SectionTitle>
@@ -288,15 +288,15 @@ export function TripScreen({ data }: { data: ActiveCar }) {
                 const on = done.includes(id)
                 return (
                   <button key={id} onClick={() => toggle(id)} className="flex w-full items-center gap-3 px-4 py-3 text-start active:bg-surface-2">
-                    <span className={cx('grid size-7 shrink-0 place-items-center rounded-full ring-2 transition', on ? 'bg-ok text-white ring-ok' : 'ring-line')}>{on && <Check className="size-4" strokeWidth={3} />}</span>
-                    <span className={cx('font-semibold', on && 'text-muted line-through')}>{it}</span>
+                    <span className={cx('grid size-7 shrink-0 place-items-center rounded-full ring-2 transition-colors duration-150', on ? 'bg-ok text-bg ring-ok' : 'ring-line')}>{on && <Check className="animate-check size-4" strokeWidth={3} />}</span>
+                    <span className={cx('font-medium', on && 'text-muted line-through')}>{it}</span>
                   </button>
                 )
               })}
             </Card>
           </div>
         ))}
-        <p className="mt-4 text-center text-xs text-muted">سفر بی‌خطر! تیک‌ها تا وقتی «از نو» را بزنی می‌مانند.</p>
+        <p className="mt-4 text-center text-xs text-muted">تیک‌ها تا وقتی «از نو» را بزنی می‌مانند.</p>
       </div>
     </div>
   )

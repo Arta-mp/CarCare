@@ -28,8 +28,8 @@ export function PartsScreen({ data, initialFilter }: { data: ActiveCar; initialF
         title="قطعات و سرویس‌ها"
         subtitle={data.car.name}
         action={
-          <button aria-label="ثبت تعویض" onClick={() => openSheet({ type: 'service' })} className="grid size-10 place-items-center rounded-full bg-accent text-accent-fg">
-            <Plus className="size-6" />
+          <button aria-label="ثبت تعویض" onClick={() => openSheet({ type: 'service' })} className="press grid size-10 place-items-center rounded-full bg-surface-2 text-fg ring-1 ring-line active:bg-surface-3">
+            <Plus className="size-5" strokeWidth={1.75} />
           </button>
         }
       />
@@ -70,10 +70,10 @@ function UnknownRow({ name, id, untracked, interval }: { name: string; id: strin
   return (
     <div className="flex items-center gap-2 px-4 py-3">
       <button onClick={() => (location.hash = `#/part/${id}`)} className="min-w-0 flex-1 text-start">
-        <span className="block truncate font-semibold">{name}</span>
+        <span className="block truncate font-medium">{name}</span>
         <span className="block text-xs text-muted">{untracked ? 'بدون دوره‌ی ثابت — فقط سابقه' : interval ? `هر ${fmtKm(interval)}` : 'دوره‌ای زمانی'}</span>
       </button>
-      <button onClick={() => openSheet({ type: 'service', partIds: [id] })} className="shrink-0 rounded-lg bg-accent/10 px-3 py-1.5 text-sm font-bold text-accent">ثبت تعویض</button>
+      <button onClick={() => openSheet({ type: 'service', partIds: [id] })} className="press shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium text-fg ring-1 ring-line active:bg-surface-3">ثبت تعویض</button>
     </div>
   )
 }
@@ -125,7 +125,7 @@ export function PartDetail({ data, partId }: { data: ActiveCar; partId: string }
           <Stat label="هزینه‌ی تقریبی" value={part.price ? fmtToman(part.price) : '—'} />
           {avgLife && <Stat label="عمر واقعی در ماشین شما" value={fmtKm(avgLife)} />}
           {part.note && <p className="col-span-2 rounded-xl bg-surface-2 p-3 leading-6 text-muted">{part.note}</p>}
-          {part.critical && <p className="col-span-2 rounded-xl bg-danger/10 p-3 font-semibold leading-6 text-danger">قطعه‌ی حیاتی — عقب انداختن آن می‌تواند به موتور یا گیربکس آسیب جدی بزند.</p>}
+          {part.critical && <p className="col-span-2 rounded-xl bg-danger/10 p-3 font-medium leading-6 text-danger">قطعه‌ی حیاتی — عقب انداختن آن می‌تواند به موتور یا گیربکس آسیب جدی بزند.</p>}
         </Card>
 
         <SectionTitle>{`سابقه‌ی تعویض (${toFa(history.length)})${spent ? ` — ${fmtToman(spent)}` : ''}`}</SectionTitle>
@@ -135,9 +135,9 @@ export function PartDetail({ data, partId }: { data: ActiveCar; partId: string }
           <Card className="divide-y divide-line overflow-hidden">
             {history.map((r, i) => (
               <button key={r.id} onClick={() => openSheet({ type: 'service', editId: r.id })} className="flex w-full items-center gap-3 px-4 py-3 text-start active:bg-surface-2">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-bold text-muted">{toFa(history.length - i)}</span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-semibold text-muted">{toFa(history.length - i)}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="tnum block font-semibold">{fmtKm(r.km)}</span>
+                  <span className="tnum block font-medium">{fmtKm(r.km)}</span>
                   <span className="block truncate text-xs text-muted">
                     {fmtDate(r.date)}
                     {r.brand && ` • ${r.brand}`}
@@ -161,7 +161,7 @@ export function PartDetail({ data, partId }: { data: ActiveCar; partId: string }
 function WarrantyTag({ date, months }: { date: number; months: number }) {
   const end = addMonths(date, months)
   const active = end > Date.now()
-  return <span className={active ? 'font-semibold text-ok' : ''}> • گارانتی {active ? `تا ${fmtDate(end)}` : 'تمام شده'}</span>
+  return <span className={active ? 'font-medium text-ok' : ''}> • گارانتی {active ? `تا ${fmtDate(end)}` : 'تمام شده'}</span>
 }
 
 /** Offers to adopt the interval this car actually achieves */
@@ -171,11 +171,11 @@ function LearnedSuggestion({ data, partId }: { data: ActiveCar; partId: string }
   const shorter = s.suggestedKm < (s.part.intervalKm ?? 0)
   async function apply() {
     await db.cars.update(data.car.id!, { overrides: { ...(data.car.overrides ?? {}), [partId]: { ...data.car.overrides?.[partId], intervalKm: s!.suggestedKm, intervalMonths: data.parts.find((p) => p.id === partId)?.intervalMonths } } })
-    toast('دوره به‌روز شد ✓')
+    toast('دوره به‌روز شد')
   }
   return (
-    <Card className="mt-3 border-0 bg-accent/10 p-4 ring-accent/20">
-      <p className="flex items-center gap-2 font-bold text-accent"><Lightbulb className="size-5" />یاد گرفتم از سابقه‌ی ماشینت</p>
+    <Card className="mt-3 p-4">
+      <p className="flex items-center gap-2 font-medium"><Lightbulb className="size-[18px] text-fg-2" strokeWidth={1.75} />یاد گرفتم از سابقه‌ی ماشینت</p>
       <p className="mt-1 text-sm leading-6">
         این قطعه در ماشین تو به‌طور میانگین <b>{fmtKm(s.avgKm)}</b> عمر کرده ({toFa(s.samples)} بار)، در حالی که دوره‌ی فعلی {fmtKm(s.part.intervalKm!)} است.
         {shorter ? ' بهتر است زودتر یادآوری کنم.' : ' شاید بشود دیرتر عوضش کرد — با نظر تعمیرکار.'}
@@ -197,11 +197,11 @@ function OilConsumptionCard({ data }: { data: ActiveCar }) {
   return (
     <Card className="mt-3 p-4">
       <div className="flex items-center justify-between">
-        <p className="flex items-center gap-2 font-bold"><Droplet className="size-5 text-amber-600" />روغن‌سوزی</p>
-        <button onClick={() => openSheet({ type: 'oil' })} className="rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-semibold">+ اضافه کردم</button>
+        <p className="flex items-center gap-2 font-semibold"><Droplet className="size-[18px] text-fg-2" strokeWidth={1.75} />روغن‌سوزی</p>
+        <button onClick={() => openSheet({ type: 'oil' })} className="press rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">اضافه کردم</button>
       </div>
-      <p className="mt-2 text-2xl font-black" style={{ color: meta.color }}>
-        {c.perThousand !== undefined ? toFa(c.perThousand.toFixed(2)) : '—'}<span className="ms-1 text-xs font-semibold text-muted">لیتر در هر ۱۰۰۰ کیلومتر</span>
+      <p className="mt-2 text-2xl font-semibold" style={{ color: meta.color }}>
+        {c.perThousand !== undefined ? toFa(c.perThousand.toFixed(2)) : '—'}<span className="ms-1 text-xs font-medium text-muted">لیتر در هر ۱۰۰۰ کیلومتر</span>
       </p>
       <p className="text-sm" style={{ color: meta.color }}>{meta.text}</p>
       {c.liters > 0 && <p className="mt-1 text-xs text-muted">{toFa(c.liters)} لیتر از آخرین تعویض ({fmtKm(c.km)})</p>}
@@ -241,7 +241,7 @@ function IntervalEditor({ data, partId }: { data: ActiveCar; partId: string }) {
     else delete overrides[partId]
     await db.cars.update(data.car.id!, { overrides })
     setOpen(false)
-    toast(next ? 'دوره‌ی این ماشین تنظیم شد ✓' : 'به پیش‌فرض برگشت')
+    toast(next ? 'دوره‌ی این ماشین تنظیم شد' : 'به پیش‌فرض برگشت')
   }
 
   const isOil = partId === 'engine-oil' || partId === 'oil-filter'
@@ -249,16 +249,16 @@ function IntervalEditor({ data, partId }: { data: ActiveCar; partId: string }) {
     <Card className="mt-3 p-4">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-bold">دوره‌ی تعویض برای این ماشین</p>
+          <p className="font-semibold">دوره‌ی تعویض برای این ماشین</p>
           <p className="text-sm text-muted">
             {[effective?.intervalKm && fmtKm(effective.intervalKm), effective?.intervalMonths && `${toFa(effective.intervalMonths)} ماه`].filter(Boolean).join(' یا ')}
-            {current && <span className="font-semibold text-accent"> • شخصی‌سازی‌شده</span>}
+            {current && <span className="font-medium text-accent"> • شخصی‌سازی‌شده</span>}
           </p>
         </div>
-        <button onClick={() => setOpen((o) => !o)} className="shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-semibold">{open ? 'بستن' : 'تغییر'}</button>
+        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="press shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">{open ? 'بستن' : 'تغییر'}</button>
       </div>
       {open && (
-        <div className="mt-4">
+        <div className="animate-rise mt-4">
           {isOil && (
             <div className="mb-3 flex flex-wrap gap-2">
               {OIL_PRESETS.map((p) => <Chip key={p.km} active={km === p.km} onClick={() => setKm(p.km)}>{p.label} — {toFa(p.km / 1000)} هزار</Chip>)}
@@ -283,7 +283,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-xs text-muted">{label}</p>
-      <p className="tnum mt-0.5 font-bold">{value}</p>
+      <p className="tnum mt-0.5 font-semibold">{value}</p>
     </div>
   )
 }

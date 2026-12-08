@@ -25,7 +25,7 @@ export function DocumentsScreen({ data }: { data: ActiveCar }) {
         back
         title="مدارک، بیمه و گارانتی"
         subtitle={data.car.name}
-        action={<button aria-label="افزودن" onClick={() => setEditing({})} className="grid size-10 place-items-center rounded-full bg-accent text-accent-fg"><Plus className="size-6" /></button>}
+        action={<button aria-label="افزودن" onClick={() => setEditing({})} className="press grid size-10 place-items-center rounded-full bg-surface-2 text-fg ring-1 ring-line active:bg-surface-3"><Plus className="size-5" strokeWidth={1.75} /></button>}
       />
       <div className="px-4">
         {!current.length ? (
@@ -42,10 +42,10 @@ export function DocumentsScreen({ data }: { data: ActiveCar }) {
               return (
                 <Card key={d.id} className="p-4">
                   <button className="flex w-full items-start gap-3 text-start" onClick={() => setEditing(d)}>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl text-white" style={{ background: DOC_TYPES[d.type].color }}><FileBadge className="size-6" /></span>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-surface-2 text-fg-2"><FileBadge className="size-5" strokeWidth={1.75} /></span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-bold">{docName(d)}</span>
-                      <span className="block text-sm font-semibold" style={{ color: u.color }}>{u.label}</span>
+                      <span className="block font-semibold">{docName(d)}</span>
+                      <span className="block text-sm font-medium" style={{ color: u.color }}>{u.label}</span>
                       <span className="block text-xs text-muted">
                         انقضا: {fmtDate(d.expiresAt)}
                         {d.company && ` • ${d.company}`}
@@ -66,7 +66,7 @@ export function DocumentsScreen({ data }: { data: ActiveCar }) {
             <Card className="divide-y divide-line overflow-hidden">
               {warranties.map((w) => (
                 <button key={w.record.id} onClick={() => (location.hash = `#/part/${w.record.partId}`)} className="block w-full px-4 py-3 text-start active:bg-surface-2">
-                  <span className="block font-semibold">{w.part?.name ?? w.record.partId}{w.record.brand ? ` (${w.record.brand})` : ''}</span>
+                  <span className="block font-medium">{w.part?.name ?? w.record.partId}{w.record.brand ? ` (${w.record.brand})` : ''}</span>
                   <span className="block text-xs text-muted">تا {fmtDate(w.expiresAt)}{w.record.shop ? ` • ${w.record.shop}` : ''}</span>
                 </button>
               ))}
@@ -79,7 +79,7 @@ export function DocumentsScreen({ data }: { data: ActiveCar }) {
             <Card className="divide-y divide-line overflow-hidden">
               {past.map((d) => (
                 <button key={d.id} onClick={() => setEditing(d)} className="block w-full px-4 py-3 text-start active:bg-surface-2">
-                  <span className="block font-semibold">{docName(d)}</span>
+                  <span className="block font-medium">{docName(d)}</span>
                   <span className="block text-xs text-muted">{d.issuedAt ? `${fmtDate(d.issuedAt)} تا ` : 'تا '}{fmtDate(d.expiresAt)}{d.cost ? ` • ${fmtToman(d.cost)}` : ''}</span>
                 </button>
               ))}

@@ -34,7 +34,7 @@ export function DevScreen() {
   async function save() {
     await saveCatalog(catalog)
     setDirty(false)
-    toast('کاتالوگ ذخیره شد ✓')
+    toast('کاتالوگ ذخیره شد')
   }
 
   async function reset() {
@@ -90,7 +90,7 @@ export function DevScreen() {
       <PageHeader back title="توسعه‌دهنده" subtitle="کاتالوگ قطعات و تنظیمات پیشرفته" />
       <div className="px-4">
         {dirty && (
-          <div className="sticky top-24 z-10 mb-3 flex gap-2 rounded-2xl bg-accent p-2 shadow-lg">
+          <div className="sticky top-24 z-10 mb-3 flex gap-2 rounded-2xl bg-accent p-2">
             <Button className="flex-1 !bg-white !text-accent" onClick={save}>ذخیره‌ی تغییرات</Button>
             <Button variant="ghost" className="!text-white" onClick={() => { setDirty(false); setCatalog(stored) }}>لغو</Button>
           </div>
@@ -120,7 +120,7 @@ export function DevScreen() {
           </div>
         </Card>
 
-        <SectionTitle action={<button className="flex items-center gap-1 text-sm font-semibold text-accent" onClick={() => setEditing('new')}><Plus className="size-4" />قطعه</button>}>
+        <SectionTitle action={<button className="flex items-center gap-1 text-sm font-medium text-accent" onClick={() => setEditing('new')}><Plus className="size-4" />قطعه</button>}>
           قطعات ({toFa(model.parts.length)})
         </SectionTitle>
         <Card className="divide-y divide-line overflow-hidden">
@@ -128,7 +128,7 @@ export function DevScreen() {
             <button key={p.id} onClick={() => setEditing(p)} className={cx('flex w-full items-center gap-3 px-4 py-3 text-start active:bg-surface-2', p.enabled === false && 'opacity-40')}>
               <span className="size-2.5 shrink-0 rounded-full" style={{ background: CATEGORIES[p.category].color }} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{p.name}{p.transmission ? ` (${p.transmission === 'auto' ? 'اتو' : 'دستی'})` : ''}</span>
+                <span className="block truncate font-medium">{p.name}{p.transmission ? ` (${p.transmission === 'auto' ? 'اتو' : 'دستی'})` : ''}</span>
                 <span className="block truncate text-xs text-muted">
                   {[p.intervalKm && fmtKm(p.intervalKm), p.intervalMonths && `${toFa(p.intervalMonths)} ماه`, p.price && fmtToman(p.price)].filter(Boolean).join(' • ') || 'بدون دوره'}
                 </span>

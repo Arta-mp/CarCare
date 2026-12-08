@@ -3,7 +3,7 @@ import { Check, ClipboardCheck, ClipboardList, Droplet, Droplets, FileBadge, Fue
 import { db, updateSettings } from '../lib/db'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BUILTIN_BUNDLES } from '../data/extras'
-import { closeSheet, openSheet, useSheet } from '../lib/sheets'
+import { closeSheet, openSheet, useSheet, useSheetLeaving } from '../lib/sheets'
 import { newVisitId, type ActiveCar } from '../lib/store'
 import { allStatuses, estimateKmNow, latestKm } from '../lib/maintenance'
 import { CATEGORIES, CHECK_ITEMS, SYMPTOM_CATEGORIES } from '../data/catalog'
@@ -11,12 +11,13 @@ import { DAY, fmtDate, fmtKm, fmtNum, fmtRelDays, toFa } from '../lib/format'
 import type { CategoryId, Symptom, SymptomCategory } from '../lib/types'
 import { loadPhotos, PhotoPicker, savePhotos, type PhotoItem } from './photos'
 import { visitAnchorId } from '../lib/maintenance'
-import { Button, Chip, cx, DateInput, Field, NumberInput, Segmented, Sheet, TextArea, TextInput, toast } from './ui'
+import { Button, Chip, cx, DateInput, Field, NumberInput, Segmented, Sheet, SheetLeavingContext, TextArea, TextInput, toast } from './ui'
 
 export function SheetHost({ data }: { data: ActiveCar }) {
   const s = useSheet()
+  const leaving = useSheetLeaving()
   return (
-    <>
+    <SheetLeavingContext.Provider value={leaving}>
       <ActionsSheet open={s?.type === 'actions'} />
       {s?.type === 'odometer' && <OdometerSheet data={data} />}
       {s?.type === 'service' && <ServiceSheet data={data} partIds={s.partIds} editId={s.editId} />}
@@ -24,31 +25,31 @@ export function SheetHost({ data }: { data: ActiveCar }) {
       {s?.type === 'check' && <CheckSheet data={data} />}
       {s?.type === 'fuel' && <FuelSheet data={data} editId={s.editId} />}
       {s?.type === 'oil' && <OilSheet data={data} editId={s.editId} />}
-    </>
+    </SheetLeavingContext.Provider>
   )
 }
 
 function ActionsSheet({ open }: { open: boolean }) {
   const items = [
-    { icon: <Gauge />, label: 'ثبت کیلومتر', desc: 'عدد فعلی کیلومترشمار', color: '#2f6bff', go: () => openSheet({ type: 'odometer' }) },
-    { icon: <Wrench />, label: 'ثبت تعویض / سرویس', desc: 'روغن، فیلتر، لنت و…', color: '#17b26a', go: () => openSheet({ type: 'service' }) },
-    { icon: <Siren />, label: 'ثبت علامت یا خرابی', desc: 'صدا، لرزش، نشتی، چراغ', color: '#e5484d', go: () => openSheet({ type: 'symptom' }) },
-    { icon: <Droplets />, label: 'چک مایعات و ظاهر', desc: 'آب، روغن، باد لاستیک', color: '#06b6d4', go: () => openSheet({ type: 'check' }) },
-    { icon: <Fuel />, label: 'سوخت‌گیری', desc: 'لیتر، کیلومتر، مبلغ', color: '#f5a524', go: () => openSheet({ type: 'fuel' }) },
-    { icon: <Droplet />, label: 'اضافه کردن روغن', desc: 'کسری روغن بین تعویض‌ها', color: '#a16207', go: () => openSheet({ type: 'oil' }) },
-    { icon: <ClipboardList />, label: 'لیست تعمیرگاه', desc: 'آماده برای ارسال', color: '#0ea5e9', go: () => { closeSheet(); location.hash = '#/visit' } },
-    { icon: <FileBadge />, label: 'بیمه و مدارک', desc: 'تاریخ انقضا', color: '#8b5cf6', go: () => { closeSheet(); location.hash = '#/documents' } },
+    { icon: <Gauge />, label: 'ثبت کیلومتر', desc: 'عدد فعلی کیلومترشمار', go: () => openSheet({ type: 'odometer' }) },
+    { icon: <Wrench />, label: 'ثبت تعویض / سرویس', desc: 'روغن، فیلتر، لنت و…', go: () => openSheet({ type: 'service' }) },
+    { icon: <Siren />, label: 'ثبت علامت یا خرابی', desc: 'صدا، لرزش، نشتی، چراغ', go: () => openSheet({ type: 'symptom' }) },
+    { icon: <Droplets />, label: 'چک مایعات و ظاهر', desc: 'آب، روغن، باد لاستیک', go: () => openSheet({ type: 'check' }) },
+    { icon: <Fuel />, label: 'سوخت‌گیری', desc: 'لیتر، کیلومتر، مبلغ', go: () => openSheet({ type: 'fuel' }) },
+    { icon: <Droplet />, label: 'اضافه کردن روغن', desc: 'کسری روغن بین تعویض‌ها', go: () => openSheet({ type: 'oil' }) },
+    { icon: <ClipboardList />, label: 'لیست تعمیرگاه', desc: 'آماده برای ارسال', go: () => { closeSheet(); location.hash = '#/visit' } },
+    { icon: <FileBadge />, label: 'بیمه و مدارک', desc: 'تاریخ انقضا', go: () => { closeSheet(); location.hash = '#/documents' } },
   ]
   return (
     <Sheet open={open} onClose={closeSheet} title="ثبت جدید">
       <div className="grid grid-cols-2 gap-3 pb-4">
         {items.map((i) => (
-          <button key={i.label} onClick={i.go} className="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 text-start ring-1 ring-line transition active:scale-[0.98]">
-            <span className="grid size-11 place-items-center rounded-xl text-white [&>svg]:size-6" style={{ background: i.color }}>
+          <button key={i.label} onClick={i.go} className="press flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 text-start ring-1 ring-line active:bg-surface-2">
+            <span className="grid size-10 place-items-center rounded-[10px] bg-surface-2 text-fg-2 [&>svg]:size-5 [&>svg]:stroke-[1.75]">
               {i.icon}
             </span>
             <span>
-              <span className="block font-bold">{i.label}</span>
+              <span className="block font-semibold">{i.label}</span>
               <span className="block text-xs text-muted">{i.desc}</span>
             </span>
           </button>
@@ -70,7 +71,7 @@ function OdometerSheet({ data }: { data: ActiveCar }) {
     await db.odometer.add({ carId: data.car.id!, km, date })
     const after = allStatuses({ ...data, readings: [...data.readings, { carId: data.car.id!, km, date }], now: Date.now() })
     const due = after.filter((s) => s.state === 'overdue' || s.state === 'soon').length
-    toast(due ? `ثبت شد — ${fmtNum(due)} مورد نیاز به توجه دارد` : 'کیلومتر ثبت شد ✓')
+    toast(due ? `ثبت شد — ${fmtNum(due)} مورد نیاز به توجه دارد` : 'کیلومتر ثبت شد')
     closeSheet()
   }
 
@@ -89,7 +90,7 @@ function OdometerSheet({ data }: { data: ActiveCar }) {
       <Field label="کیلومتر فعلی">
         <NumberInput large autoFocus value={km} onChange={setKm} placeholder={latest ? fmtNum(estimate) : '۰'} suffix="km" />
       </Field>
-      {tooLow && <p className="-mt-2 mb-3 text-sm font-semibold text-danger">این عدد از آخرین کیلومتر ثبت‌شده کمتر است.</p>}
+      {tooLow && <p className="-mt-2 mb-3 text-sm font-medium text-danger">این عدد از آخرین کیلومتر ثبت‌شده کمتر است.</p>}
       <Field label="تاریخ">
         <DateInput value={date} onChange={setDate} />
       </Field>
@@ -133,7 +134,7 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
     if (editing) {
       await db.services.update(editing.id!, { km, date, cost: costs[editing.partId], brand: brand[editing.partId] || undefined, warrantyMonths: warranty[editing.partId], shop: shop || undefined, notes: notes || undefined })
       await savePhotos('service', anchorId!, photos)
-      toast('ویرایش شد ✓')
+      toast('ویرایش شد')
     } else {
       const visitId = newVisitId()
       const ids = (await db.services.bulkAdd(
@@ -142,7 +143,7 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
       )) as number[]
       // Photos belong to the visit; they hang off its first record
       if (photos.length) await savePhotos('service', Math.min(...ids), photos)
-      toast(`${fmtNum(selected.length)} مورد ثبت شد ✓`)
+      toast(`${fmtNum(selected.length)} مورد ثبت شد`)
     }
     closeSheet()
   }
@@ -151,7 +152,7 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
     const name = prompt('نام این سرویس آماده (مثلاً سرویس کامل بهاره):')
     if (!name?.trim()) return
     await updateSettings({ customBundles: [...data.settings.customBundles, { id: `c-${Date.now().toString(36)}`, name: name.trim(), partIds: selected }] })
-    toast('سرویس آماده ذخیره شد ✓')
+    toast('سرویس آماده ذخیره شد')
   }
 
   async function remove() {
@@ -198,7 +199,7 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
 
       {!editing && (
         <>
-          <p className="mb-2 text-sm font-semibold text-muted">سرویس‌های آماده</p>
+          <p className="mb-2 text-sm font-medium text-muted">سرویس‌های آماده</p>
           <div className="no-scrollbar -mx-5 mb-4 flex gap-2 overflow-x-auto px-5">
             {bundles.map((b) => {
               const on = b.partIds.length > 0 && b.partIds.every((id) => selected.includes(id))
@@ -209,10 +210,10 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
               )
             })}
             {selected.length >= 2 && (
-              <button onClick={saveBundle} className="shrink-0 rounded-full border border-dashed border-accent px-3.5 text-sm font-semibold text-accent">+ ذخیره‌ی انتخاب فعلی</button>
+              <button onClick={saveBundle} className="shrink-0 rounded-full border border-dashed border-accent px-3.5 text-sm font-medium text-accent">+ ذخیره‌ی انتخاب فعلی</button>
             )}
           </div>
-          <p className="mb-2 text-sm font-semibold text-muted">چه چیزهایی عوض شد؟ (چند مورد را با هم انتخاب کن)</p>
+          <p className="mb-2 text-sm font-medium text-muted">چه چیزهایی عوض شد؟ (چند مورد را با هم انتخاب کن)</p>
           <div className="relative mb-2">
             <Search className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted" />
             <TextInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="جستجوی قطعه…" className="ps-10" />
@@ -228,11 +229,11 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
               const on = selected.includes(s.part.id)
               return (
                 <button key={s.part.id} onClick={() => toggle(s.part.id)} className="flex min-h-13 w-full items-center gap-3 border-b border-line px-4 py-2.5 text-start last:border-0 active:bg-surface-2">
-                  <span className={cx('grid size-6 shrink-0 place-items-center rounded-md ring-2 transition', on ? 'bg-accent text-white ring-accent' : 'ring-line')}>
-                    {on && <Check className="size-4" strokeWidth={3} />}
+                  <span className={cx('grid size-6 shrink-0 place-items-center rounded-md ring-2 transition-colors duration-150', on ? 'bg-accent text-accent-fg ring-accent' : 'ring-line')}>
+                    {on && <Check className="animate-check size-4" strokeWidth={3} />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{s.part.name}</span>
+                    <span className="block truncate font-medium">{s.part.name}</span>
                     <span className="block text-xs text-muted">
                       {CATEGORIES[s.part.category].name}
                       {s.state === 'overdue' && <span className="text-danger"> • موعدش گذشته</span>}
@@ -248,11 +249,11 @@ function ServiceSheet({ data, partIds, editId }: { data: ActiveCar; partIds?: st
 
       {selected.length > 0 && (
         <>
-          <p className="mb-2 text-sm font-semibold text-muted">هزینه، برند و گارانتی (اختیاری)</p>
+          <p className="mb-2 text-sm font-medium text-muted">هزینه، برند و گارانتی (اختیاری)</p>
           <div className="mb-4 space-y-2">
             {selected.map((id) => (
               <div key={id} className="rounded-2xl bg-surface p-3 ring-1 ring-line">
-                <p className="mb-2 font-semibold">{byId[id]?.name ?? id}</p>
+                <p className="mb-2 font-medium">{byId[id]?.name ?? id}</p>
                 <div className="grid grid-cols-[1.3fr_1fr_0.9fr] gap-2">
                   <NumberInput value={costs[id]} onChange={(v) => setCosts((c) => ({ ...c, [id]: v }))} placeholder="هزینه" />
                   <TextInput value={brand[id] ?? ''} onChange={(e) => setBrand((b) => ({ ...b, [id]: e.target.value }))} placeholder="برند" />
@@ -297,7 +298,7 @@ function SymptomSheet({ data, editId, preset }: { data: ActiveCar; editId?: numb
     if (id) await db.symptoms.update(id, rec)
     else id = (await db.symptoms.add({ ...rec, status: 'open' })) as number
     await savePhotos('symptom', id, photos)
-    toast(editing ? 'ویرایش شد ✓' : `ثبت شد — ${fmtDate(remindAt)} یادآوری می‌کنم`)
+    toast(editing ? 'ویرایش شد' : `ثبت شد — ${fmtDate(remindAt)} یادآوری می‌کنم`)
     closeSheet()
   }
 
@@ -317,7 +318,7 @@ function SymptomSheet({ data, editId, preset }: { data: ActiveCar; editId?: numb
 
   return (
     <Sheet open onClose={closeSheet} title={editing ? 'ویرایش علامت' : 'ثبت علامت یا خرابی جدید'} footer={<Button className="w-full" disabled={!title.trim()} onClick={save}>ذخیره</Button>}>
-      <p className="mb-2 text-sm font-semibold text-muted">نوع</p>
+      <p className="mb-2 text-sm font-medium text-muted">نوع</p>
       <div className="mb-4 flex flex-wrap gap-2">
         {(Object.keys(SYMPTOM_CATEGORIES) as SymptomCategory[]).map((c) => (
           <Chip key={c} active={category === c} onClick={() => setCategory(c)}>{SYMPTOM_CATEGORIES[c]}</Chip>
@@ -329,7 +330,7 @@ function SymptomSheet({ data, editId, preset }: { data: ActiveCar; editId?: numb
       {!editing && suggestions[category].length > 0 && (
         <div className="no-scrollbar -mx-5 -mt-2 mb-4 flex gap-2 overflow-x-auto px-5">
           {suggestions[category].map((s) => (
-            <button key={s} onClick={() => setTitle(s)} className="shrink-0 rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold text-muted">{s}</button>
+            <button key={s} onClick={() => setTitle(s)} className="shrink-0 rounded-full bg-surface-2 px-3 py-1.5 text-xs font-medium text-muted">{s}</button>
           ))}
         </div>
       )}
@@ -360,7 +361,7 @@ function CheckSheet({ data }: { data: ActiveCar }) {
 
   async function save() {
     await db.checks.add({ carId: data.car.id!, date: Date.now(), items, notes: notes || undefined })
-    toast('چک ثبت شد ✓')
+    toast('چک ثبت شد')
     closeSheet()
     if (notes.trim()) openSheet({ type: 'symptom' })
   }
@@ -375,18 +376,18 @@ function CheckSheet({ data }: { data: ActiveCar }) {
     >
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm text-muted">{last ? `آخرین چک: ${fmtRelDays(last)}` : 'هنوز چکی ثبت نشده'}</p>
-        <button className="text-sm font-bold text-accent" onClick={() => setItems(all ? [] : CHECK_ITEMS.map((i) => i.id))}>{all ? 'هیچ‌کدام' : 'همه'}</button>
+        <button className="text-sm font-semibold text-accent" onClick={() => setItems(all ? [] : CHECK_ITEMS.map((i) => i.id))}>{all ? 'هیچ‌کدام' : 'همه'}</button>
       </div>
       <div className="mb-4 overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
         {CHECK_ITEMS.map((i) => {
           const on = items.includes(i.id)
           return (
             <button key={i.id} onClick={() => setItems((s) => (on ? s.filter((x) => x !== i.id) : [...s, i.id]))} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-start last:border-0 active:bg-surface-2">
-              <span className={cx('grid size-7 shrink-0 place-items-center rounded-full ring-2 transition', on ? 'bg-ok text-white ring-ok' : 'ring-line')}>
-                {on && <Check className="size-4" strokeWidth={3} />}
+              <span className={cx('grid size-7 shrink-0 place-items-center rounded-full ring-2 transition-colors duration-150', on ? 'bg-ok text-bg ring-ok' : 'ring-line')}>
+                {on && <Check className="animate-check size-4" strokeWidth={3} />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={cx('block font-semibold', on && 'text-muted line-through')}>{i.name}</span>
+                <span className={cx('block font-medium', on && 'text-muted line-through')}>{i.name}</span>
                 {i.hint && <span className="block text-xs text-muted">{i.hint}</span>}
               </span>
             </button>
@@ -416,7 +417,7 @@ function FuelSheet({ data, editId }: { data: ActiveCar; editId?: number }) {
     const rec = { carId: data.car.id!, km, liters, cost, full, date, station: station || undefined }
     if (editing) await db.fuel.update(editing.id!, rec)
     else await db.fuel.add(rec)
-    toast('سوخت‌گیری ثبت شد ✓')
+    toast('سوخت‌گیری ثبت شد')
     closeSheet()
   }
 
@@ -441,7 +442,7 @@ function FuelSheet({ data, editId }: { data: ActiveCar; editId?: number }) {
       <Field label="کیلومتر فعلی" hint={latest ? `آخرین کیلومتر ثبت‌شده: ${fmtKm(latest.km)}` : undefined}>
         <NumberInput autoFocus={!editing} value={km} onChange={setKm} suffix="کیلومتر" />
       </Field>
-      {tooLow && <p className="-mt-2 mb-3 text-sm font-semibold text-danger">از آخرین کیلومتر ثبت‌شده کمتر است.</p>}
+      {tooLow && <p className="-mt-2 mb-3 text-sm font-medium text-danger">از آخرین کیلومتر ثبت‌شده کمتر است.</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="لیتر"><NumberInput decimals value={liters} onChange={setLiters} placeholder="۳۰" /></Field>
         <Field label="مبلغ (تومان)"><NumberInput value={cost} onChange={setCost} /></Field>
@@ -468,7 +469,7 @@ function OilSheet({ data, editId }: { data: ActiveCar; editId?: number }) {
     const rec = { carId: data.car.id!, km, liters, date }
     if (editing) await db.oil.update(editing.id!, rec)
     else await db.oil.add(rec)
-    toast('ثبت شد ✓')
+    toast('ثبت شد')
     closeSheet()
   }
 

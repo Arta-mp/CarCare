@@ -12,7 +12,7 @@ function Delta({ cur, prev, lowerIsBetter, neutral }: { cur?: number; prev?: num
   const good = lowerIsBetter ? pct < 0 : pct > 0
   const Icon = pct > 0 ? ArrowUp : ArrowDown
   return (
-    <span className={cx('inline-flex items-center text-xs font-bold', neutral ? 'text-muted' : good ? 'text-ok' : 'text-danger')}>
+    <span className={cx('inline-flex items-center text-xs font-semibold', neutral ? 'text-muted' : good ? 'text-ok' : 'text-danger')}>
       <Icon className="size-3.5" />
       {toFa(Math.abs(Math.round(pct)))}٪
     </span>
@@ -35,7 +35,7 @@ export function SummaryScreen({ data }: { data: ActiveCar }) {
       if (navigator.share) await navigator.share({ text })
       else {
         await navigator.clipboard.writeText(text)
-        toast('کپی شد ✓')
+        toast('کپی شد')
       }
     } catch {
       // Cancelled
@@ -48,13 +48,13 @@ export function SummaryScreen({ data }: { data: ActiveCar }) {
       <div className="px-4">
         <div className="flex items-center justify-between rounded-2xl bg-surface p-2 ring-1 ring-line">
           <button aria-label="ماه قبل" onClick={() => setYm(prevMonth(...ym))} className="grid size-10 place-items-center rounded-xl active:bg-surface-2"><ChevronRight className="size-5" /></button>
-          <span className="font-bold">{s.label}{isCurrent ? ' (تا امروز)' : ''}</span>
+          <span className="font-semibold">{s.label}{isCurrent ? ' (تا امروز)' : ''}</span>
           <button aria-label="ماه بعد" disabled={isCurrent} onClick={() => setYm(nextMonth(...ym))} className="grid size-10 place-items-center rounded-xl active:bg-surface-2 disabled:opacity-30"><ChevronLeft className="size-5" /></button>
         </div>
 
         <Card className="mt-3 p-5">
           <p className="text-sm text-muted">کل خرج ماه</p>
-          <p className="mt-1 flex items-baseline gap-2 text-3xl font-black">{total ? fmtToman(total) : '—'} <Delta cur={total} prev={prevTotal} lowerIsBetter /></p>
+          <p className="mt-1 flex items-baseline gap-2 text-3xl font-semibold">{total ? fmtToman(total) : '—'} <Delta cur={total} prev={prevTotal} lowerIsBetter /></p>
         </Card>
 
         <div className="mt-2 grid grid-cols-2 gap-2">
@@ -87,7 +87,7 @@ function Stat({ label, value, sub, delta }: { label: string; value: string; sub?
   return (
     <Card className="p-4">
       <p className="flex items-center justify-between text-xs text-muted">{label}{delta}</p>
-      <p className="mt-1 font-black">{value}</p>
+      <p className="mt-1 font-semibold">{value}</p>
       {sub && <p className="text-xs text-muted">{sub}</p>}
     </Card>
   )

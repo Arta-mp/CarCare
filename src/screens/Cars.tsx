@@ -48,15 +48,15 @@ export function CarForm({ car, onDone }: { car?: Car; onDone: (id: number) => vo
 
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold text-muted">مدل خودرو</p>
+      <p className="mb-2 text-sm font-medium text-muted">مدل خودرو</p>
       <div className="mb-4 grid gap-2">
         {catalog.models.map((m) => (
-          <button key={m.id} onClick={() => pickModel(m.id)} className={cx('flex items-center gap-3 rounded-2xl bg-surface p-4 text-start ring-1 transition', modelId === m.id ? 'ring-2 ring-accent' : 'ring-line')}>
-            <span className={cx('grid size-11 place-items-center rounded-xl', modelId === m.id ? 'bg-accent text-white' : 'bg-surface-2 text-muted')}>
+          <button key={m.id} onClick={() => pickModel(m.id)} className={cx('flex items-center gap-3 rounded-2xl bg-surface p-4 text-start ring-1 transition-shadow duration-150', modelId === m.id ? 'ring-2 ring-accent' : 'ring-line')}>
+            <span className={cx('grid size-11 place-items-center rounded-xl', modelId === m.id ? 'bg-accent text-accent-fg' : 'bg-surface-2 text-muted')}>
               <CarFront className="size-6" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-bold">{m.name}</span>
+              <span className="block font-semibold">{m.name}</span>
               <span className="block truncate text-xs text-muted">{m.engine}</span>
             </span>
             {modelId === m.id && <Check className="size-5 text-accent" />}
@@ -86,11 +86,11 @@ export function CarForm({ car, onDone }: { car?: Car; onDone: (id: number) => vo
             <NumberInput value={km} onChange={setKm} suffix="کیلومتر" />
           </Field>
           <div className="mb-4 rounded-2xl bg-surface p-4 ring-1 ring-line">
-            <p className="font-bold">آخرین تعویض‌ها را یادت هست؟</p>
+            <p className="font-semibold">آخرین تعویض‌ها را یادت هست؟</p>
             <p className="mb-3 text-xs leading-5 text-muted">کیلومتری که آخرین بار عوض شدند (اختیاری — بعداً هم می‌شود ثبت کرد).</p>
             {quickParts.map((p) => (
               <div key={p!.id} className="mb-2 grid grid-cols-[1fr_1.2fr] items-center gap-2">
-                <span className="text-sm font-semibold">{p!.name}</span>
+                <span className="text-sm font-medium">{p!.name}</span>
                 <NumberInput value={quick[p!.id]} onChange={(v) => setQuick((q) => ({ ...q, [p!.id]: v }))} placeholder="کیلومتر" />
               </div>
             ))}
@@ -119,25 +119,25 @@ export function CarsScreen() {
 
   return (
     <div className="pb-tabbar">
-      <PageHeader back title="ماشین‌های من" action={<button aria-label="افزودن" onClick={() => setEditing('new')} className="grid size-10 place-items-center rounded-full bg-accent text-accent-fg"><Plus className="size-6" /></button>} />
+      <PageHeader back title="ماشین‌های من" action={<button aria-label="افزودن" onClick={() => setEditing('new')} className="press grid size-10 place-items-center rounded-full bg-surface-2 text-fg ring-1 ring-line active:bg-surface-3"><Plus className="size-5" strokeWidth={1.75} /></button>} />
       <div className="space-y-2 px-4">
         {cars.map((c) => (
           <Card key={c.id} className="flex items-center gap-3 p-4">
             <button onClick={() => setActiveCar(c.id!)} className="flex min-w-0 flex-1 items-center gap-3 text-start">
-              <span className={cx('grid size-11 place-items-center rounded-xl', c.id === activeId ? 'bg-accent text-white' : 'bg-surface-2 text-muted')}><CarFront className="size-6" /></span>
+              <span className={cx('grid size-11 place-items-center rounded-xl', c.id === activeId ? 'bg-accent text-accent-fg' : 'bg-surface-2 text-muted')}><CarFront className="size-6" /></span>
               <span className="min-w-0">
-                <span className="block font-bold">{c.name}</span>
+                <span className="block font-semibold">{c.name}</span>
                 <span className="block truncate text-xs text-muted">{findModel(catalog, c.modelId)?.name}{c.year ? ` • ${toFa(c.year)}` : ''}{c.plate ? ` • ${c.plate}` : ''}</span>
               </span>
             </button>
-            <button onClick={() => setEditing(c)} className="rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-semibold">ویرایش</button>
+            <button onClick={() => setEditing(c)} className="rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium">ویرایش</button>
           </Card>
         ))}
       </div>
       <Sheet open={editing !== null} onClose={() => setEditing(null)} title={editing === 'new' ? 'ماشین جدید' : 'ویرایش ماشین'}>
         {editing !== null && (
           <>
-            <CarForm car={editing === 'new' ? undefined : editing} onDone={() => { setEditing(null); toast('ذخیره شد ✓') }} />
+            <CarForm car={editing === 'new' ? undefined : editing} onDone={() => { setEditing(null); toast('ذخیره شد') }} />
             {editing !== 'new' && (
               <Button variant="danger" className="mt-3 w-full" onClick={() => remove(editing)}><Trash2 className="size-5" />حذف ماشین</Button>
             )}
@@ -160,7 +160,7 @@ export function CarSwitcher({ open, onClose }: { open: boolean; onClose: () => v
           <button key={c.id} onClick={async () => { await setActiveCar(c.id!); onClose() }} className={cx('flex w-full items-center gap-3 rounded-2xl bg-surface p-4 text-start ring-1', c.id === activeId ? 'ring-2 ring-accent' : 'ring-line')}>
             <CarFront className={cx('size-6', c.id === activeId ? 'text-accent' : 'text-muted')} />
             <span className="flex-1">
-              <span className="block font-bold">{c.name}</span>
+              <span className="block font-semibold">{c.name}</span>
               <span className="block text-xs text-muted">{findModel(catalog, c.modelId)?.name}</span>
             </span>
             {c.id === activeId && <Check className="size-5 text-accent" />}

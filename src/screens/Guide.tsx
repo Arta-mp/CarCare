@@ -72,13 +72,13 @@ export function GuideScreen() {
                       <LightIcon id={l.id} color={LIGHT_COLORS[l.color].fg} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold">{l.name}</p>
+                      <p className="font-semibold">{l.name}</p>
                       <p className="mt-1 text-sm leading-6 text-muted">{l.meaning}</p>
                     </div>
                   </div>
-                  <p className={cx('mt-3 rounded-xl p-3 text-sm leading-6', l.color === 'red' ? 'bg-danger/10 font-semibold text-danger' : 'bg-surface-2')}>{l.action}</p>
+                  <p className={cx('mt-3 rounded-xl p-3 text-sm leading-6', l.color === 'red' ? 'bg-danger/10 font-medium text-danger' : 'bg-surface-2')}>{l.action}</p>
                   {l.color !== 'green' && l.color !== 'blue' && (
-                    <button onClick={() => openSheet({ type: 'symptom', preset: { title: `چراغ ${l.name} روشن شد`, category: 'warning', severity: l.severity } })} className="mt-2 flex items-center gap-1 text-sm font-semibold text-accent">
+                    <button onClick={() => openSheet({ type: 'symptom', preset: { title: `چراغ ${l.name} روشن شد`, category: 'warning', severity: l.severity } })} className="mt-2 flex items-center gap-1 text-sm font-medium text-accent">
                       <Plus className="size-4" />برای ماشین من روشن شده — ثبت کن
                     </button>
                   )}
@@ -91,12 +91,12 @@ export function GuideScreen() {
             {sounds.map((s) => (
               <Card key={s.title} className="p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-bold">{s.title}</p>
-                  <span className={cx('shrink-0 rounded-full px-2 py-0.5 text-xs font-bold', URGENCY[s.urgency].cls)}>{URGENCY[s.urgency].label}</span>
+                  <p className="font-semibold">{s.title}</p>
+                  <span className={cx('shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold', URGENCY[s.urgency].cls)}>{URGENCY[s.urgency].label}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted">{SYMPTOM_CATEGORIES[s.category]}</p>
                 <p className="mt-2 text-sm leading-6">{s.cause}</p>
-                <button onClick={() => openSheet({ type: 'symptom', preset: { title: s.title, category: s.category, severity: s.urgency } })} className="mt-2 flex items-center gap-1 text-sm font-semibold text-accent">
+                <button onClick={() => openSheet({ type: 'symptom', preset: { title: s.title, category: s.category, severity: s.urgency } })} className="mt-2 flex items-center gap-1 text-sm font-medium text-accent">
                   <Plus className="size-4" />ماشین من هم این را دارد — ثبت کن
                 </button>
               </Card>

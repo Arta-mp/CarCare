@@ -63,10 +63,10 @@ export function PhotoPicker({ value, onChange, label = 'عکس (فاکتور، �
 
   return (
     <div className="mb-4">
-      <span className="mb-1.5 block text-sm font-semibold text-muted">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-muted">{label}</span>
       <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
         <label className="grid size-20 shrink-0 cursor-pointer place-items-center rounded-xl bg-surface text-muted ring-1 ring-line ring-dashed active:bg-surface-2">
-          <span className="flex flex-col items-center gap-1 text-[11px] font-semibold">
+          <span className="flex flex-col items-center gap-1 text-[11px] font-medium">
             <Camera className="size-6" />
             افزودن
           </span>
@@ -77,7 +77,7 @@ export function PhotoPicker({ value, onChange, label = 'عکس (فاکتور، �
             <button type="button" onClick={() => setViewer(i)} className="size-full overflow-hidden rounded-xl ring-1 ring-line">
               <img src={u} alt="" className="size-full object-cover" />
             </button>
-            <button type="button" aria-label="حذف عکس" onClick={() => onChange(value.filter((_, j) => j !== i))} className="absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-danger text-white shadow">
+            <button type="button" aria-label="حذف عکس" onClick={() => onChange(value.filter((_, j) => j !== i))} className="absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-danger text-white ring-2 ring-bg">
               <X className="size-3.5" strokeWidth={3} />
             </button>
           </div>

@@ -34,7 +34,7 @@ export function ReportScreen({ data }: { data: ActiveCar }) {
     if (!pdf) return
     const { jy, jm, jd } = jalali(Date.now())
     const r = await saveFile(`carcare-${data.car.name}-${jy}-${jm}-${jd}.pdf`, pdf, 'application/pdf')
-    if (r !== 'cancelled') toast('PDF آماده شد ✓')
+    if (r !== 'cancelled') toast('PDF آماده شد')
   }
 
   const toggle = (k: keyof ReportOptions) => setOpts((o) => ({ ...o, [k]: !o[k] }))
@@ -54,10 +54,10 @@ export function ReportScreen({ data }: { data: ActiveCar }) {
             {busy ? 'در حال ساخت…' : <><Share className="size-5" />ساخت و ارسال PDF</>}
           </Button>
         </Card>
-        <p className="mb-2 mt-5 flex items-center gap-2 px-1 text-sm font-bold text-muted"><FileDown className="size-4" />پیش‌نمایش</p>
+        <p className="mb-2 mt-5 flex items-center gap-2 px-1 text-sm font-semibold text-muted"><FileDown className="size-4" />پیش‌نمایش</p>
         <div className="space-y-3">
           {previews.map((src, i) => (
-            <img key={i} src={src} alt={`صفحه ${i + 1}`} className="w-full rounded-xl shadow-lg ring-1 ring-line" />
+            <img key={i} src={src} alt={`صفحه ${i + 1}`} className="w-full rounded-xl shadow-[0_8px_24px_rgb(0_0_0/0.08)] ring-1 ring-line" />
           ))}
         </div>
       </div>

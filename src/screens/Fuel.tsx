@@ -24,7 +24,7 @@ export function FuelScreen({ data }: { data: ActiveCar }) {
         back
         title="سوخت"
         subtitle={data.car.name}
-        action={<button aria-label="ثبت سوخت" onClick={() => openSheet({ type: 'fuel' })} className="grid size-10 place-items-center rounded-full bg-accent text-accent-fg"><Plus className="size-6" /></button>}
+        action={<button aria-label="ثبت سوخت" onClick={() => openSheet({ type: 'fuel' })} className="press grid size-10 place-items-center rounded-full bg-surface-2 text-fg ring-1 ring-line active:bg-surface-3"><Plus className="size-5" strokeWidth={1.75} /></button>}
       />
       <div className="px-4">
         {!data.fuel.length ? (
@@ -39,35 +39,35 @@ export function FuelScreen({ data }: { data: ActiveCar }) {
             <div className="grid grid-cols-2 gap-2">
               <Card className="p-4">
                 <p className="text-xs text-muted">میانگین مصرف</p>
-                <p className="mt-1 text-2xl font-black">{stats.avg ? fmtL(stats.avg) : '—'}<span className="ms-1 text-xs font-semibold text-muted">لیتر/۱۰۰</span></p>
+                <p className="mt-1 text-2xl font-semibold">{stats.avg ? fmtL(stats.avg) : '—'}<span className="ms-1 text-xs font-medium text-muted">لیتر/۱۰۰</span></p>
               </Card>
               <Card className="p-4">
                 <p className="text-xs text-muted">آخرین مصرف</p>
-                <p className="mt-1 text-2xl font-black" style={{ color: stats.last && stats.avg ? (stats.last > stats.avg * 1.15 ? 'var(--danger)' : 'var(--fg)') : undefined }}>
-                  {stats.last ? fmtL(stats.last) : '—'}<span className="ms-1 text-xs font-semibold text-muted">لیتر/۱۰۰</span>
+                <p className="mt-1 text-2xl font-semibold" style={{ color: stats.last && stats.avg ? (stats.last > stats.avg * 1.15 ? 'var(--danger)' : 'var(--fg)') : undefined }}>
+                  {stats.last ? fmtL(stats.last) : '—'}<span className="ms-1 text-xs font-medium text-muted">لیتر/۱۰۰</span>
                 </p>
               </Card>
               <Card className="p-4">
                 <p className="text-xs text-muted">هزینه‌ی این ماه</p>
-                <p className="mt-1 font-black">{stats.costThisMonth ? fmtToman(stats.costThisMonth) : '—'}</p>
+                <p className="mt-1 font-semibold">{stats.costThisMonth ? fmtToman(stats.costThisMonth) : '—'}</p>
               </Card>
               <Card className="p-4">
                 <p className="text-xs text-muted">هزینه به ازای هر کیلومتر</p>
-                <p className="mt-1 font-black">{stats.costPerKm ? `${fmtNum(stats.costPerKm)} تومان` : '—'}</p>
+                <p className="mt-1 font-semibold">{stats.costPerKm ? `${fmtNum(stats.costPerKm)} تومان` : '—'}</p>
               </Card>
             </div>
             {stats.last && stats.avg && stats.last > stats.avg * 1.15 && (
-              <p className="mt-2 rounded-xl bg-danger/10 p-3 text-sm font-semibold leading-6 text-danger">مصرف اخیر بیش از ۱۵٪ بالاتر از میانگین است. فیلتر هوا، شمع، باد لاستیک یا سنسور اکسیژن را بررسی کن.</p>
+              <p className="mt-2 rounded-xl bg-danger/10 p-3 text-sm font-medium leading-6 text-danger">مصرف اخیر بیش از ۱۵٪ بالاتر از میانگین است. فیلتر هوا، شمع، باد لاستیک یا سنسور اکسیژن را بررسی کن.</p>
             )}
 
             <SectionTitle>سهمیه‌ی کارت سوخت این ماه</SectionTitle>
             <Card className="p-4">
               <div className="mb-2 flex items-baseline justify-between">
-                <span className="text-lg font-black">{fmtL(stats.litersThisMonth, 0)} <span className="text-sm font-semibold text-muted">از {toFa(quota)} لیتر</span></span>
-                <span className={cx('text-sm font-bold', quotaPct >= 1 ? 'text-danger' : quotaPct > 0.8 ? 'text-warn' : 'text-ok')}>{toFa(Math.round(quotaPct * 100))}٪</span>
+                <span className="text-lg font-semibold">{fmtL(stats.litersThisMonth, 0)} <span className="text-sm font-medium text-muted">از {toFa(quota)} لیتر</span></span>
+                <span className={cx('text-sm font-semibold', quotaPct >= 1 ? 'text-danger' : quotaPct > 0.8 ? 'text-warn' : 'text-ok')}>{toFa(Math.round(quotaPct * 100))}٪</span>
               </div>
               <div className="h-2.5 overflow-hidden rounded-full bg-surface-2">
-                <div className="h-full rounded-full transition-all" style={{ width: `${quotaPct * 100}%`, background: quotaPct >= 1 ? 'var(--danger)' : quotaPct > 0.8 ? 'var(--warn)' : 'var(--ok)' }} />
+                <div className="h-full rounded-full" style={{ width: `${Math.min(1, quotaPct) * 100}%`, background: quotaPct >= 1 ? 'var(--danger)' : quotaPct > 0.8 ? 'var(--warn)' : 'var(--ok)' }} />
               </div>
               <div className="mt-3 flex items-center gap-2 text-sm text-muted">
                 <span className="shrink-0">سهمیه‌ی ماهانه:</span>
@@ -83,7 +83,7 @@ export function FuelScreen({ data }: { data: ActiveCar }) {
                   <div className="flex h-32 items-end gap-1.5">
                     {segs.map((s) => (
                       <div key={s.end.id} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                        <span className="text-[9px] font-semibold text-muted">{fmtL(s.consumption)}</span>
+                        <span className="text-[11px] font-medium text-muted">{fmtL(s.consumption)}</span>
                         <div className="w-full rounded-t-md bg-accent" style={{ height: `${(s.consumption / maxC) * 85}%` }} />
                       </div>
                     ))}
@@ -98,7 +98,7 @@ export function FuelScreen({ data }: { data: ActiveCar }) {
                 <button key={f.id} onClick={() => openSheet({ type: 'fuel', editId: f.id })} className="flex w-full items-center gap-3 px-4 py-3 text-start active:bg-surface-2">
                   <span className={cx('grid size-9 shrink-0 place-items-center rounded-full', f.full ? 'bg-accent/15 text-accent' : 'bg-surface-2 text-muted')}><Fuel className="size-4" /></span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{fmtL(f.liters)} لیتر{f.full ? ' • باک پر' : ''}</span>
+                    <span className="block font-medium">{fmtL(f.liters)} لیتر{f.full ? ' • باک پر' : ''}</span>
                     <span className="block truncate text-xs text-muted">{fmtDateShort(f.date)} • {fmtKm(f.km)}{f.cost ? ` • ${fmtToman(f.cost)}` : ''}{f.station ? ` • ${f.station}` : ''}</span>
                   </span>
                 </button>

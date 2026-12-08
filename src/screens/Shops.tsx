@@ -29,7 +29,7 @@ export function ShopsScreen() {
 
   return (
     <div className="pb-tabbar">
-      <PageHeader back title="تعمیرگاه‌ها" subtitle="تعمیرکارها و فروشگاه‌های مورد اعتماد" action={<button aria-label="افزودن" onClick={() => setEditing({})} className="grid size-10 place-items-center rounded-full bg-accent text-accent-fg"><Plus className="size-6" /></button>} />
+      <PageHeader back title="تعمیرگاه‌ها" subtitle="تعمیرکارها و فروشگاه‌های مورد اعتماد" action={<button aria-label="افزودن" onClick={() => setEditing({})} className="press grid size-10 place-items-center rounded-full bg-surface-2 text-fg ring-1 ring-line active:bg-surface-3"><Plus className="size-5" strokeWidth={1.75} /></button>} />
       <div className="space-y-2 px-4">
         {!shops.length && !unsaved.length && (
           <Empty icon={<Store className="size-8" />} title="تعمیرگاهی ثبت نشده" text="شماره و تخصص تعمیرکارهای خوبت را نگه دار؛ سابقه‌ی کارهایشان هم کنارشان می‌آید." action={<Button onClick={() => setEditing({})}><Plus className="size-5" />افزودن تعمیرگاه</Button>} />
@@ -43,7 +43,7 @@ export function ShopsScreen() {
               <button className="w-full text-start" onClick={() => setEditing(s)}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-bold">{s.name}</p>
+                    <p className="font-semibold">{s.name}</p>
                     {s.specialty && <p className="text-sm text-muted">{s.specialty}</p>}
                   </div>
                   {s.rating ? <Stars value={s.rating} /> : null}
@@ -54,7 +54,7 @@ export function ShopsScreen() {
                 </p>
               </button>
               {s.phone && (
-                <a href={`tel:${s.phone.replace(/[^\d+۰-۹]/g, '')}`} className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ok/15 font-bold text-ok">
+                <a href={`tel:${s.phone.replace(/[^\d+۰-۹]/g, '')}`} className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-surface-2 font-medium text-fg ring-1 ring-line">
                   <Phone className="size-5" />تماس {s.phone}
                 </a>
               )}
@@ -63,11 +63,11 @@ export function ShopsScreen() {
         })}
         {unsaved.length > 0 && (
           <>
-            <p className="px-1 pt-4 text-sm font-bold text-muted">از سوابق تعویض‌ها</p>
+            <p className="px-1 pt-4 text-sm font-semibold text-muted">از سوابق تعویض‌ها</p>
             {unsaved.map((n) => (
               <Card key={n} onClick={() => setEditing({ name: n })} className="flex items-center justify-between p-4">
-                <span className="font-semibold">{n}</span>
-                <span className="text-sm font-semibold text-accent">+ ذخیره</span>
+                <span className="font-medium">{n}</span>
+                <span className="text-sm font-medium text-accent">+ ذخیره</span>
               </Card>
             ))}
           </>
@@ -92,7 +92,7 @@ function ShopForm({ initial, onDone }: { initial: Partial<Shop>; onDone: () => v
       // Keep service records pointing at the renamed shop
       if (initial.name && initial.name !== rec.name) await db.services.filter((r) => r.shop === initial.name).modify({ shop: rec.name })
     } else await db.shops.add(rec)
-    toast('ذخیره شد ✓')
+    toast('ذخیره شد')
     onDone()
   }
 
