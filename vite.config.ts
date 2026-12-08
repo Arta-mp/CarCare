@@ -31,8 +31,8 @@ export default defineConfig({
         start_url: base,
         scope: base,
         id: base,
-        theme_color: '#0b0f17',
-        background_color: '#0b0f17',
+        theme_color: '#111112',
+        background_color: '#111112',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

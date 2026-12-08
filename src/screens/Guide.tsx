@@ -68,7 +68,7 @@ export function GuideScreen() {
               {lights.map((l) => (
                 <Card key={l.id} className="p-4">
                   <div className="flex items-start gap-3">
-                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#0b0f17]">
+                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--dial)]">
                       <LightIcon id={l.id} color={LIGHT_COLORS[l.color].fg} />
                     </span>
                     <div className="min-w-0 flex-1">
