@@ -81,10 +81,10 @@ export function FuelScreen({ data }: { data: ActiveCar }) {
                 <SectionTitle>روند مصرف (لیتر در ۱۰۰ کیلومتر)</SectionTitle>
                 <Card className="p-4">
                   <div className="flex h-32 items-end gap-1.5">
-                    {segs.map((s) => (
+                    {segs.map((s, i) => (
                       <div key={s.end.id} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                        <span className="text-[11px] font-medium text-muted">{fmtL(s.consumption)}</span>
-                        <div className="w-full rounded-t-md bg-accent" style={{ height: `${(s.consumption / maxC) * 85}%` }} />
+                        <span className={cx('text-[11px] font-medium tabular-nums', i === segs.length - 1 ? 'text-fg' : 'text-muted')}>{fmtL(s.consumption)}</span>
+                        <div className={cx('w-full max-w-12 rounded-t-[4px]', i === segs.length - 1 ? 'bg-accent' : 'bg-fg/25')} style={{ height: `${(s.consumption / maxC) * 85}%` }} />
                       </div>
                     ))}
                   </div>
