@@ -88,7 +88,7 @@ function OdometerSheet({ data }: { data: ActiveCar }) {
         )}
       </div>
       <Field label="کیلومتر فعلی">
-        <NumberInput large autoFocus value={km} onChange={setKm} placeholder={latest ? fmtNum(estimate) : '۰'} suffix="km" />
+        <NumberInput large autoFocus value={km} onChange={setKm} placeholder={latest ? fmtNum(estimate) : '۰'} suffix="کیلومتر" />
       </Field>
       {tooLow && <p className="-mt-2 mb-3 text-sm font-medium text-danger">این عدد از آخرین کیلومتر ثبت‌شده کمتر است.</p>}
       <Field label="تاریخ">
