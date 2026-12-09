@@ -114,7 +114,7 @@ export function SymptomDetail({ data, id }: { data: ActiveCar; id: number }) {
         title={s.title}
         subtitle={SYMPTOM_CATEGORIES[s.category]}
         action={
-          <button aria-label="ویرایش" onClick={() => openSheet({ type: 'symptom', editId: id })} className="grid size-10 place-items-center rounded-full bg-surface-2 text-accent">
+          <button aria-label="ویرایش" onClick={() => openSheet({ type: 'symptom', editId: id })} className="press grid size-10 place-items-center rounded-full bg-surface-2 text-fg ring-1 ring-line active:bg-surface-3">
             <Pencil className="size-5" />
           </button>
         }
@@ -138,7 +138,7 @@ export function SymptomDetail({ data, id }: { data: ActiveCar; id: number }) {
         {s.status === 'open' ? (
           <>
             <Card className="p-4">
-              <p className="mb-1 flex items-center gap-2 font-semibold"><BellRing className="size-5 text-accent" />یادآوری بعدی</p>
+              <p className="mb-1 flex items-center gap-2 font-semibold"><BellRing className="size-5 text-fg-2" strokeWidth={1.75} />یادآوری بعدی</p>
               <p className="mb-3 text-sm text-muted">{s.remindAt ? `${fmtDate(s.remindAt)} (${fmtRelDays(s.remindAt)})` : 'تنظیم نشده'}</p>
               <Segmented value={snooze} onChange={setSnooze} options={[{ value: 1, label: 'فردا' }, { value: 3, label: '۳ روز' }, { value: 7, label: 'یک هفته' }, { value: 30, label: 'یک ماه' }]} />
               <Button variant="secondary" className="mt-3 w-full" onClick={remind}>تنظیم یادآوری</Button>

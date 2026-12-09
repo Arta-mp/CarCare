@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AlertTriangle, Check, Copy, Plane, RotateCcw, Send, TrendingUp, Wrench } from 'lucide-react'
+import { AlertTriangle, Check, Copy, Route, RotateCcw, Send, TrendingUp, Wrench } from 'lucide-react'
 import type { ActiveCar } from '../lib/store'
 import { buildForecast } from '../lib/forecast'
 import { allStatuses, latestKm, type PartStatus } from '../lib/maintenance'
@@ -264,9 +264,9 @@ export function TripScreen({ data }: { data: ActiveCar }) {
       <PageHeader back title="چک‌لیست سفر" subtitle={data.car.name} action={<button aria-label="از نو" onClick={() => save([])} className="grid size-10 place-items-center rounded-full bg-surface-2 text-muted"><RotateCcw className="size-5" /></button>} />
       <div className="px-4">
         <Card className="flex items-center gap-3 p-4">
-          <Plane className="size-6 shrink-0 text-accent" />
+          <Route className="size-6 shrink-0 text-fg-2" strokeWidth={1.75} />
           <span className="flex-1 text-sm font-medium">مسافت تقریبی رفت و برگشت</span>
-          <span className="w-32"><NumberInput value={distance} onChange={setDistance} suffix="km" /></span>
+          <span className="w-36"><NumberInput value={distance} onChange={setDistance} suffix="کیلومتر" /></span>
         </Card>
 
         {warnings.length > 0 ? (

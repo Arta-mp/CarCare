@@ -173,7 +173,7 @@ export function NotificationsScreen() {
       <PageHeader back title="اعلان‌ها و یادآورها" />
       <div className="px-4">
         <Card className="p-4">
-          <p className="flex items-center gap-2 font-semibold"><CalendarPlus className="size-5 text-accent" />یادآور در تقویم آیفون</p>
+          <p className="flex items-center gap-2 font-semibold"><CalendarPlus className="size-5 text-fg-2" strokeWidth={1.75} />یادآور در تقویم آیفون</p>
           <p className="mt-1 text-sm leading-6 text-muted">
             مطمئن‌ترین روش بدون اینترنت و بدون سرور: یک فایل تقویم با همه‌ی یادآورهای یک سال آینده ساخته می‌شود. آن را باز کن و «Add All» را بزن. هر وقت کیلومتر یا تعویض جدید ثبت کردی، دوباره خروجی بگیر تا تاریخ‌ها به‌روز شوند.
           </p>
@@ -181,7 +181,7 @@ export function NotificationsScreen() {
         </Card>
 
         <Card className="mt-3 p-4">
-          <p className="flex items-center gap-2 font-semibold"><Bell className="size-5 text-accent" />اعلان پوش (اختیاری)</p>
+          <p className="flex items-center gap-2 font-semibold"><Bell className="size-5 text-fg-2" strokeWidth={1.75} />اعلان پوش (اختیاری)</p>
           <p className="mt-1 text-sm leading-6 text-muted">
             آیفون فقط وقتی اعلان وب می‌دهد که یک سرور آن را بفرستد. اگر سرور رایگان Cloudflare را طبق راهنمای README راه انداختی، آدرسش را اینجا وارد کن. فقط متن و زمان یادآورها به سرور می‌رود.
           </p>

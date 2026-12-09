@@ -124,7 +124,7 @@ export function CarsScreen() {
         {cars.map((c) => (
           <Card key={c.id} className="flex items-center gap-3 p-4">
             <button onClick={() => setActiveCar(c.id!)} className="flex min-w-0 flex-1 items-center gap-3 text-start">
-              <span className={cx('grid size-11 place-items-center rounded-xl', c.id === activeId ? 'bg-accent text-accent-fg' : 'bg-surface-2 text-muted')}><CarFront className="size-6" /></span>
+              <span className={cx('grid size-11 place-items-center rounded-xl', c.id === activeId ? 'bg-fg text-bg' : 'bg-surface-2 text-muted')}><CarFront className="size-6" strokeWidth={1.75} /></span>
               <span className="min-w-0">
                 <span className="block font-semibold">{c.name}</span>
                 <span className="block truncate text-xs text-muted">{findModel(catalog, c.modelId)?.name}{c.year ? ` • ${toFa(c.year)}` : ''}{c.plate ? ` • ${c.plate}` : ''}</span>
