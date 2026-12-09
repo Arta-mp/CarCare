@@ -302,7 +302,7 @@ export function BackupScreen() {
           <p className="mt-2 text-sm text-muted">در منوی Share گزینه‌ی <b>Save to Files</b> را بزن و یک پوشه (مثلاً iCloud Drive) انتخاب کن.</p>
           <p className="mt-3 text-sm font-medium">{settings.lastBackupAt ? `آخرین پشتیبان: ${fmtDate(settings.lastBackupAt)} (${fmtRelDays(settings.lastBackupAt)})` : 'هنوز پشتیبانی گرفته نشده'}</p>
         </Card>
-        <Button className="w-full" disabled={!json} onClick={backup}><Download className="size-5" />{json ? `ساخت فایل پشتیبان (${toFa((json.length / 1024 / 1024).toFixed(1))} مگابایت)` : 'در حال آماده‌سازی…'}</Button>
+        <Button className="w-full" disabled={!json} onClick={backup}><Download className="size-5" />{json ? `ساخت فایل پشتیبان (${fileSize(json.length)})` : 'در حال آماده‌سازی…'}</Button>
         <Button variant="secondary" className="w-full" onClick={restore}><Upload className="size-5" />بازیابی از فایل</Button>
       </div>
     </div>
@@ -428,4 +428,10 @@ export function CostsScreen({ data }: { data: ActiveCar }) {
       </div>
     </div>
   )
+}
+
+/** Small backups read as "۰.۰ مگابایت" in MB, so show KB below one megabyte */
+function fileSize(bytes: number) {
+  if (bytes < 1024 * 1024) return `${toFa(Math.max(1, Math.round(bytes / 1024)))} کیلوبایت`
+  return `${toFa((bytes / 1024 / 1024).toFixed(1))} مگابایت`
 }
