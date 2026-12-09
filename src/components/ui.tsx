@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode,
 import { ChevronLeft, X } from 'lucide-react'
 import { fmtNum, fromJalali, jalali, JALALI_MONTHS, monthLength, parseNumber, toFa } from '../lib/format'
 import { SHEET_EXIT_MS } from '../lib/sheets'
+import { lockScroll } from '../lib/scrollLock'
 import type { PartState } from '../lib/maintenance'
 
 export function cx(...c: (string | false | null | undefined)[]) {
@@ -139,11 +140,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
 
   useEffect(() => {
     if (!mounted) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prev
-    }
+    return lockScroll()
   }, [mounted])
 
   if (!mounted) return null
