@@ -335,7 +335,9 @@ export function StateBadge({ state }: { state: PartState }) {
 /** Fills from the start edge (the right, in Persian) when it first appears */
 export function Progress({ value, state }: { value: number; state: PartState }) {
   const entered = useEntered()
-  const pct = Math.max(2, Math.min(100, value * 100))
+  // No history means no reading: an empty track, not a 2% stub that looks like a glitch
+  const known = state !== 'unknown' && state !== 'untracked'
+  const pct = known ? Math.max(2, Math.min(100, value * 100)) : 0
   // Only the parts that need attention get their state color; the rest stay neutral
   const color = state === 'overdue' || state === 'soon' ? STATE_META[state].color : 'var(--muted)'
   return (
