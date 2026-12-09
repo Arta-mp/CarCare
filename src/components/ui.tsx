@@ -305,7 +305,7 @@ export function Chip({ active, onClick, children, color }: { active?: boolean; o
       type="button"
       aria-pressed={!!active}
       onClick={onClick}
-      className={cx('press inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors duration-150', active ? 'bg-fg text-bg' : 'bg-surface text-fg-2 ring-1 ring-line')}
+      className={cx('press hit inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors duration-150', active ? 'bg-fg text-bg' : 'bg-surface text-fg-2 ring-1 ring-line')}
     >
       {color && <span className="size-1.5 rounded-full" style={{ background: color }} />}
       {children}
