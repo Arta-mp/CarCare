@@ -163,6 +163,10 @@
   --g-tick: #8e8e94;
   --g-ink: #f2f2f2;
   --g-hub: var(--dial);
+  /* The dial is dark in both themes, so it always takes the dark status hues */
+  --ok: #4cc38a;
+  --warn: #f0a63a;
+  --danger: #f4676b;
   background:
     radial-gradient(120% 90% at 50% 0%, #1d1d20 0%, transparent 70%),
     var(--dial);
