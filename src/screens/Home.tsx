@@ -191,7 +191,7 @@ export function HomeScreen({ data, onSwitchCar }: { data: ActiveCar; onSwitchCar
 
 function SeeAll({ onClick }: { onClick: () => void }) {
   return (
-    <button className="press -me-2 rounded-lg px-2 py-1 text-sm font-medium text-accent-ink active:bg-surface-2" onClick={onClick}>
+    <button className="press hit -me-2 rounded-lg px-2 py-1 text-sm font-medium text-accent-ink active:bg-surface-2" onClick={onClick}>
       همه
     </button>
   )

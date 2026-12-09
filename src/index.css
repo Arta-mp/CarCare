@@ -226,6 +226,16 @@
   transform: scale(0.98);
 }
 
+/* Compact inline buttons keep their look but get a 44px-tall touch area */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
 @keyframes sheet-in {
   from {
     transform: translateY(100%);

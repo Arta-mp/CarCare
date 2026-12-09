@@ -130,7 +130,7 @@ export function CarsScreen() {
                 <span className="block truncate text-xs text-muted">{findModel(catalog, c.modelId)?.name}{c.year ? ` • ${toFa(c.year)}` : ''}{c.plate ? ` • ${c.plate}` : ''}</span>
               </span>
             </button>
-            <button onClick={() => setEditing(c)} className="rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium">ویرایش</button>
+            <button onClick={() => setEditing(c)} className="press hit rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">ویرایش</button>
           </Card>
         ))}
       </div>

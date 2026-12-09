@@ -78,7 +78,7 @@ export function GuideScreen() {
                   </div>
                   <p className={cx('mt-3 rounded-xl p-3 text-sm leading-6', l.color === 'red' ? 'bg-danger/10 font-medium text-danger' : 'bg-surface-2')}>{l.action}</p>
                   {l.color !== 'green' && l.color !== 'blue' && (
-                    <button onClick={() => openSheet({ type: 'symptom', preset: { title: `چراغ ${l.name} روشن شد`, category: 'warning', severity: l.severity } })} className="mt-2 flex items-center gap-1 text-sm font-medium text-accent">
+                    <button onClick={() => openSheet({ type: 'symptom', preset: { title: `چراغ ${l.name} روشن شد`, category: 'warning', severity: l.severity } })} className="press hit mt-2 flex items-center gap-1 py-1 text-sm font-medium text-accent-ink">
                       <Plus className="size-4" />برای ماشین من روشن شده — ثبت کن
                     </button>
                   )}
@@ -96,7 +96,7 @@ export function GuideScreen() {
                 </div>
                 <p className="mt-1 text-xs text-muted">{SYMPTOM_CATEGORIES[s.category]}</p>
                 <p className="mt-2 text-sm leading-6">{s.cause}</p>
-                <button onClick={() => openSheet({ type: 'symptom', preset: { title: s.title, category: s.category, severity: s.urgency } })} className="mt-2 flex items-center gap-1 text-sm font-medium text-accent">
+                <button onClick={() => openSheet({ type: 'symptom', preset: { title: s.title, category: s.category, severity: s.urgency } })} className="press hit mt-2 flex items-center gap-1 py-1 text-sm font-medium text-accent-ink">
                   <Plus className="size-4" />ماشین من هم این را دارد — ثبت کن
                 </button>
               </Card>

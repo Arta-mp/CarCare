@@ -73,7 +73,7 @@ function UnknownRow({ name, id, untracked, interval }: { name: string; id: strin
         <span className="block truncate font-medium">{name}</span>
         <span className="block text-xs text-muted">{untracked ? 'بدون دوره‌ی ثابت — فقط سابقه' : interval ? `هر ${fmtKm(interval)}` : 'دوره‌ای زمانی'}</span>
       </button>
-      <button onClick={() => openSheet({ type: 'service', partIds: [id] })} className="press shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium text-fg ring-1 ring-line active:bg-surface-3">ثبت تعویض</button>
+      <button onClick={() => openSheet({ type: 'service', partIds: [id] })} className="press hit shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium text-fg ring-1 ring-line active:bg-surface-3">ثبت تعویض</button>
     </div>
   )
 }
@@ -198,7 +198,7 @@ function OilConsumptionCard({ data }: { data: ActiveCar }) {
     <Card className="mt-3 p-4">
       <div className="flex items-center justify-between">
         <p className="flex items-center gap-2 font-semibold"><Droplet className="size-[18px] text-fg-2" strokeWidth={1.75} />روغن‌سوزی</p>
-        <button onClick={() => openSheet({ type: 'oil' })} className="press rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">اضافه کردم</button>
+        <button onClick={() => openSheet({ type: 'oil' })} className="press hit rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">اضافه کردم</button>
       </div>
       <p className="mt-2 text-2xl font-semibold" style={{ color: meta.color }}>
         {c.perThousand !== undefined ? toFa(c.perThousand.toFixed(2)) : '—'}<span className="ms-1 text-xs font-medium text-muted">لیتر در هر ۱۰۰۰ کیلومتر</span>
@@ -255,7 +255,7 @@ function IntervalEditor({ data, partId }: { data: ActiveCar; partId: string }) {
             {current && <span className="font-medium text-accent"> • شخصی‌سازی‌شده</span>}
           </p>
         </div>
-        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="press shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">{open ? 'بستن' : 'تغییر'}</button>
+        <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="press hit shrink-0 rounded-lg bg-surface-2 px-3 py-1.5 text-sm font-medium active:bg-surface-3">{open ? 'بستن' : 'تغییر'}</button>
       </div>
       {open && (
         <div className="animate-rise mt-4">
