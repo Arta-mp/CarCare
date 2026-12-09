@@ -63,7 +63,7 @@ export function ShopsScreen() {
         })}
         {unsaved.length > 0 && (
           <>
-            <p className="px-1 pt-4 text-sm font-semibold text-muted">از سوابق تعویض‌ها</p>
+            <p className="mb-2 px-1 pt-6 text-sm font-medium text-fg-2">از سوابق تعویض‌ها</p>
             {unsaved.map((n) => (
               <Card key={n} onClick={() => setEditing({ name: n })} className="flex items-center justify-between p-4">
                 <span className="font-medium">{n}</span>

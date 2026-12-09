@@ -54,7 +54,7 @@ export function ReportScreen({ data }: { data: ActiveCar }) {
             {busy ? 'در حال ساخت…' : <><Share className="size-5" />ساخت و ارسال PDF</>}
           </Button>
         </Card>
-        <p className="mb-2 mt-5 flex items-center gap-2 px-1 text-sm font-semibold text-muted"><FileDown className="size-4" />پیش‌نمایش</p>
+        <p className="mb-2 mt-8 flex items-center gap-2 px-1 text-sm font-medium text-fg-2"><FileDown className="size-4" />پیش‌نمایش</p>
         <div className="space-y-3">
           {previews.map((src, i) => (
             <img key={i} src={src} alt={`صفحه ${i + 1}`} className="w-full rounded-xl shadow-[0_8px_24px_rgb(0_0_0/0.08)] ring-1 ring-line" />

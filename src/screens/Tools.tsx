@@ -278,7 +278,7 @@ export function TripScreen({ data }: { data: ActiveCar }) {
           <Card className="mt-3 border-0 bg-ok/10 p-4 text-sm font-medium text-ok ring-ok/20">طبق سوابق، ماشین برای این سفر مشکلی ندارد</Card>
         )}
 
-        <p className="mt-4 px-1 text-sm font-semibold text-muted">{toFa(done.length)} از {toFa(total)} مورد</p>
+        <p className="mt-4 px-1 text-sm font-medium text-fg-2">{toFa(done.length)} از {toFa(total)} مورد</p>
         {TRIP_ITEMS.map((g) => (
           <div key={g.group}>
             <SectionTitle>{g.group}</SectionTitle>

@@ -166,7 +166,7 @@ function RelatedParts({ data, symptom }: { data: ActiveCar; symptom: Symptom }) 
   if (!related.length) return null
   return (
     <div>
-      <p className="mb-2 mt-1 px-1 text-sm font-semibold text-muted">قطعات مرتبط — شاید علتش این‌ها باشد</p>
+      <p className="mb-2 mt-6 px-1 text-sm font-medium text-fg-2">قطعات مرتبط — شاید علتش این‌ها باشد</p>
       <Card className="divide-y divide-line overflow-hidden">
         {related.map((r) => <DueRow key={r.part.id} s={r} />)}
       </Card>
